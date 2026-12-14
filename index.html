@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="2026 구마모토 3박 4일 부부 여행을 위한 오프라인 모바일 가이드">
+  <title>구마모토 여행 가이드 · 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20302b;
+      --muted: #6b7771;
+      --paper: #f7f5ef;
+      --card: #fffefa;
+      --green: #245c49;
+      --green-light: #e8f1eb;
+      --orange: #e89455;
+      --line: #e8e5dc;
+      --shadow: 0 8px 26px rgba(37, 54, 45, .07);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0 0 calc(82px + env(safe-area-inset-bottom)); background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.6; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .topbar { position: sticky; top: 0; z-index: 5; padding: 10px 16px 12px; background: rgba(247,245,239,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .topbar-inner { max-width: 760px; margin: auto; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { margin: 0; font-size: 18px; font-weight: 850; letter-spacing: -.04em; }
+    .dday { background: var(--green); color: white; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .trip-summary { display: flex; gap: 7px; overflow-x: auto; padding-top: 9px; scrollbar-width: none; }
+    .trip-summary::-webkit-scrollbar { display: none; }
+    .summary-chip { flex: 0 0 auto; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: #53615a; background: var(--card); font-size: 11px; }
+    main { max-width: 760px; margin: auto; padding: 16px 14px 28px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: appear .18s ease-out; }
+    @keyframes appear { from { opacity: .5; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    h2 { margin: 0 0 4px; font-size: 23px; letter-spacing: -.045em; }
+    h3 { margin: 0; font-size: 16px; }
+    p { margin: 7px 0; }
+    .section-lead { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+    .card { margin: 11px 0; padding: 15px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+    .hero { position: relative; overflow: hidden; padding: 20px; border: 0; color: white; background: linear-gradient(130deg, #245c49, #397b63); }
+    .hero:after { content: "熊本"; position: absolute; right: 12px; bottom: -19px; color: rgba(255,255,255,.09); font-size: 82px; font-weight: 900; letter-spacing: -.1em; }
+    .hero h2, .hero p, .hero .hero-info { position: relative; z-index: 1; }
+    .hero p { color: #e3f0e8; font-size: 13px; }
+    .hero-info { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .hero-info span { padding: 4px 8px; border-radius: 8px; background: rgba(255,255,255,.14); font-size: 11px; }
+    .card-title { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+    .card-title .icon { font-size: 19px; }
+    .small { color: var(--muted); font-size: 12px; }
+    .notice { margin: 10px 0; padding: 11px 12px; border-radius: 12px; background: #fff4e8; color: #784b26; font-size: 12px; }
+    .notice.green { background: var(--green-light); color: #325744; }
+    .day-switcher { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; margin: 15px 0 11px; }
+    .day-button { min-height: 43px; padding: 7px 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 12px; font-weight: 750; }
+    .day-button.active { border-color: var(--green); color: white; background: var(--green); }
+    .day-content { display: none; }
+    .day-content.active { display: block; }
+    .day-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .day-date { color: var(--green); font-size: 12px; font-weight: 800; }
+    .timeline { margin-top: 12px; }
+    .event { position: relative; margin-left: 7px; padding: 0 0 17px 19px; border-left: 2px solid #dfe9e2; }
+    .event:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .event:before { content: ""; position: absolute; top: 5px; left: -6px; width: 10px; height: 10px; border: 2px solid white; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+    .event strong { display: block; font-size: 14px; }
+    .event p { margin: 3px 0 0; color: #58655e; font-size: 13px; }
+    .checklist { display: grid; gap: 9px; }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+    .check-row input { flex: 0 0 auto; width: 19px; height: 19px; margin: 1px 0 0; accent-color: var(--green); }
+    .check-row input:checked + span { color: #818a84; text-decoration: line-through; }
+    .bottom-nav { position: fixed; z-index: 10; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(4,1fr); padding: 7px 6px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,254,250,.97); backdrop-filter: blur(12px); }
+    .nav-button { display: grid; justify-items: center; gap: 1px; min-height: 49px; padding: 4px 1px; border: 0; border-radius: 12px; color: #77817b; background: transparent; font-size: 10px; font-weight: 700; }
+    .nav-button .nav-icon { font-size: 19px; line-height: 1.2; }
+    .nav-button.active { color: var(--green); background: var(--green-light); }
+    .search-row { display: flex; gap: 8px; margin: 12px 0; }
+    .search-row input, .input-field { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: white; color: var(--ink); }
+    .search-row input:focus, .input-field:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(36,92,73,.1); }
+    .filter-row { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 9px; scrollbar-width: none; }
+    .filter-button { flex: 0 0 auto; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: white; color: #637068; font-size: 12px; }
+    .filter-button.active { border-color: var(--green); color: white; background: var(--green); }
+    .menu-list { display: grid; gap: 8px; }
+    .menu-item { padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .menu-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .jp { font-size: 19px; font-weight: 850; line-height: 1.35; }
+    .pronunciation { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .meaning { margin-top: 5px; font-size: 13px; }
+    .actions { display: flex; flex: 0 0 auto; gap: 5px; }
+    .mini-button { min-height: 34px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 9px; background: white; font-size: 11px; font-weight: 700; }
+    .mini-button.primary { border-color: var(--green); color: white; background: var(--green); }
+    .phrase-card { margin: 9px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--card); }
+    .phrase-card summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 14px; font-weight: 800; list-style: none; cursor: pointer; }
+    .phrase-card summary::-webkit-details-marker { display: none; }
+    .phrase-card summary:after { content: "＋"; color: var(--green); }
+    .phrase-card[open] summary:after { content: "－"; }
+    .phrase-body { padding: 0 13px 13px; }
+    .phrase { padding: 10px 0; border-top: 1px solid #efede7; }
+    .phrase:first-child { border-top: 0; }
+    .phrase .jp { font-size: 18px; }
+    .phrase .translation { margin-top: 3px; color: #5e6a63; font-size: 12px; }
+    .phrase .actions { margin-top: 8px; }
+    .phrase .expected { margin-top: 5px; color: #727d76; font-size: 11px; }
+    .wishlist-item { padding: 11px 0; border-top: 1px solid #efede7; }
+    .wishlist-item:first-child { border-top: 0; }
+    .wishlist-item .check-row { font-weight: 750; }
+    .wishlist-item .jp { display: inline; margin-left: 4px; font-size: 13px; font-weight: 700; }
+    .wishlist-detail { margin: 4px 0 0 29px; color: var(--muted); font-size: 12px; }
+    .wishlist-category { margin: 9px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--card); }
+    .wishlist-category summary { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; font-weight: 800; list-style: none; cursor: pointer; }
+    .wishlist-category summary::-webkit-details-marker { display: none; }
+    .wishlist-category summary:after { content: "＋"; margin-left: 8px; color: var(--green); }
+    .wishlist-category[open] summary:after { content: "－"; }
+    .wishlist-category-body { padding: 0 13px 10px; }
+    .wishlist-count { margin-left: auto; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .tax-list { display: grid; gap: 9px; }
+    .tax-row { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; }
+    .tax-row b { color: var(--green); }
+    .calculator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .calculator-grid label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .calc-result { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--green-light); }
+    .calc-result strong { display: block; font-size: 24px; letter-spacing: -.03em; }
+    .calc-result span { color: #52665a; font-size: 12px; }
+    .tax-buttons { display: flex; gap: 8px; margin-top: 10px; }
+    .tax-buttons button { flex: 1; min-height: 42px; border: 1px solid var(--line); border-radius: 11px; background: white; font-size: 12px; font-weight: 750; }
+    .tax-buttons button:active, .mini-button:active, .nav-button:active { transform: scale(.98); }
+    .reference-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; margin-top: 10px; }
+    .reference { padding: 9px 4px; border-radius: 11px; background: #f3f2ec; text-align: center; font-size: 11px; }
+    .reference b { display: block; font-size: 12px; }
+    .contact-list { display: grid; gap: 8px; }
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    .contact-name { font-size: 13px; font-weight: 750; }
+    .contact-number { color: var(--muted); font-size: 11px; }
+    .call-button { flex: 0 0 auto; padding: 7px 10px; border-radius: 9px; color: white; background: var(--green); text-decoration: none; font-size: 11px; font-weight: 800; }
+    .modal { position: fixed; z-index: 20; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(18,30,24,.66); }
+    .modal.open { display: flex; }
+    .modal-content { width: min(100%,520px); padding: 24px 18px 18px; border-radius: 20px; background: var(--card); text-align: center; box-shadow: 0 18px 60px rgba(0,0,0,.2); }
+    .modal-label { margin-bottom: 12px; color: var(--muted); font-size: 12px; }
+    .modal-jp { overflow-wrap: anywhere; font-size: clamp(26px,8vw,40px); font-weight: 900; line-height: 1.35; }
+    .modal-close { width: 100%; min-height: 46px; margin-top: 20px; border: 0; border-radius: 12px; color: white; background: var(--green); font-weight: 800; }
+    .empty { padding: 20px; color: var(--muted); text-align: center; font-size: 13px; }
+    .footnote { margin: 12px 2px; color: #818a83; font-size: 10px; }
+    @media (min-width: 600px) {
+      body { font-size: 16px; }
+      main { padding: 22px 18px 35px; }
+      .menu-list { grid-template-columns: 1fr 1fr; }
+      .hero { padding: 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <p class="brand">熊本 · 구마모토 가이드</p>
+        <span class="dday" id="dday">여행 준비 중</span>
+      </div>
+      <div class="trip-summary" aria-label="여행 요약">
+        <span class="summary-chip">12.20 일 – 12.23 수</span>
+        <span class="summary-chip">👫 민주 · 정화</span>
+        <span class="summary-chip">🏨 그리드 프리미엄</span>
+        <span class="summary-chip">💳 50,000엔 + 현금 7,000엔</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tab-panel active" id="panel-schedule" aria-labelledby="nav-schedule">
+      <div class="card hero">
+        <h2>구마모토 3박 4일</h2>
+        <p>아케이드와 해안 평지를 여유롭게 걷는 부부 여행</p>
+        <div class="hero-info">
+          <span>✈️ PUS ↔ KMJ · 이스타항공</span><span>🧳 위탁 15kg / 1인</span>
+          <span>🚋 시내 중심 숙박</span><span>💴 기준 100엔 = 820원</span>
+        </div>
+      </div>
+      <div class="day-switcher" role="tablist" aria-label="여행 날짜">
+        <button class="day-button active" role="tab" aria-selected="true" data-day="day1">1일 · 일</button>
+        <button class="day-button" role="tab" aria-selected="false" data-day="day2">2일 · 월</button>
+        <button class="day-button" role="tab" aria-selected="false" data-day="day3">3일 · 화</button>
+        <button class="day-button" role="tab" aria-selected="false" data-day="day4">4일 · 수</button>
+      </div>
+      <article class="card day-content active" id="day1">
+        <div class="day-heading"><div><div class="day-date">12월 20일 · 일요일</div><h3>도착 & 시모토리 탐색</h3></div><span>✈️</span></div>
+        <div class="timeline">
+          <div class="event"><strong>오후 · 김해에서 구마모토로</strong><p>김해국제공항(PUS) 출국 → 구마모토공항(KMJ) 도착. 실제 항공편 시각에 맞춰 출발 전 일정 확인.</p></div>
+          <div class="event"><strong>공항 → 시내 → 호텔 체크인</strong><p>공항 리무진버스로 약 50분 이동(교통·시간대에 따라 변동). 결제 수단과 운행시간은 당일 확인 후 그리드 프리미엄 호텔 구마모토로 이동.</p></div>
+          <div class="event"><strong>저녁 · 시모토리 아케이드</strong><p>돈키호테와 드럭스토어 위치·가격을 가볍게 둘러보고 필요한 물건만 구입. 식사는 회전초밥, 돈카츠, 아카우시 덮밥 또는 라멘 중 선택.</p></div>
+        </div>
+      </article>
+      <article class="card day-content" id="day2">
+        <div class="day-heading"><div><div class="day-date">12월 21일 · 월요일</div><h3>JR 미스미선 해안 산책</h3></div><span>🌊</span></div>
+        <div class="timeline">
+          <div class="event"><strong>오전 · 구마모토역 → 미스미</strong><p>JR 미스미선 보통열차로 약 50분~1시간. 관광열차 'A열차로 가자'는 평일 미운행 가능성이 있어 일반열차 시간표를 사전에 확인.</p></div>
+          <div class="event"><strong>점심 · 미스미 서항 & 우미노 피라미드</strong><p>미스미 서항의 메이지 일본 산업혁명 유산과 평지 해안 산책. 식당 영업일·시간은 방문 전 확인하고, 날씨·열차 시각에 맞춰 무리 없이 돌아보기.</p></div>
+          <div class="event"><strong>오후 · 시내 복귀</strong><p>오후 중 열차로 구마모토 시내에 돌아와 호텔에서 휴식.</p></div>
+          <div class="event"><strong>저녁 · 가미토리 & 가미노우라</strong><p>잡화점과 킷사텐 카페를 둘러보는 가벼운 산책. 매장 휴무에 유의.</p></div>
+        </div>
+        <div class="notice">열차 운행·연결편은 변동될 수 있습니다. 출발 당일 JR 규슈 공식 시간표와 운행 정보를 확인하세요.</div>
+      </article>
+      <article class="card day-content" id="day3">
+        <div class="day-heading"><div><div class="day-date">12월 22일 · 화요일</div><h3>정원 산책 & 본쇼핑</h3></div><span>🛍️</span></div>
+        <div class="timeline">
+          <div class="event"><strong>오전 · 스이젠지 조주엔 또는 구마모토성 주변</strong><p>노면전차로 스이젠지 조주엔에 가서 평지 정원을 산책(입장료 현금 준비). 또는 구마모토성 외곽과 사쿠라노바바 조사이엔 코스로 대체.</p></div>
+          <div class="event"><strong>오후 · 사쿠라마치 & 아케이드 쇼핑</strong><p>사쿠라마치 구마모토, GU·유니클로·프랑프랑·드럭스토어 등을 한 번에 둘러보기. 재고·영업시간·면세 조건은 매장에서 확인.</p></div>
+          <div class="event"><strong>저녁 · 초밥 또는 아카우시</strong><p>동행 희망을 반영해 초밥집·회전초밥 또는 아카우시 스테이크·야키니쿠 선택. 해산물을 피해야 하는 구성은 아니며 각자 메뉴를 고를 수 있습니다.</p></div>
+          <div class="event"><strong>호텔 · 짐 정리</strong><p>액체류·파손 주의 물품을 구분해 포장하고 위탁수하물 15kg/인 확인. 면세품은 출국 때까지 미개봉 상태 유지가 필요한지 구매 시 확인.</p></div>
+        </div>
+      </article>
+      <article class="card day-content" id="day4">
+        <div class="day-heading"><div><div class="day-date">12월 23일 · 수요일</div><h3>마지막 쇼핑 & 귀국</h3></div><span>🏠</span></div>
+        <div class="timeline">
+          <div class="event"><strong>오전 · 체크아웃</strong><p>호텔 체크아웃 후 아케이드에서 간식·선물 구매. 호텔 짐 보관 가능 여부와 이용 시간을 미리 확인하세요.</p></div>
+          <div class="event"><strong>점심 · 시내에서 공항으로</strong><p>공항 리무진버스 정류장과 시간표를 확인해 이동. 항공편 출발 2시간 30분 전 공항 도착을 목표로 여유 있게 출발.</p></div>
+          <div class="event"><strong>공항 · 출국 절차</strong><p>면세 구매품, 여권, 영수증을 준비하고 현행 출국·세관 절차를 확인. 항공사 체크인·수하물 마감시간을 우선 따르세요.</p></div>
+        </div>
+        <div class="notice">일정의 이동시간은 대략적인 참고값입니다. 항공편·버스·시설 운영 정보는 여행 직전에 공식 안내로 재확인하세요.</div>
+      </article>
+      <div class="card">
+        <div class="card-title"><span class="icon">✅</span><h3>준비물 체크리스트</h3></div>
+        <div class="checklist" id="prep-list">
+          <label class="check-row"><input type="checkbox" data-save="prep-passport"><span>여권 · 항공권 · 호텔 예약 확인</span></label>
+          <label class="check-row"><input type="checkbox" data-save="prep-card"><span>트래블카드 및 현금 7,000엔</span></label>
+          <label class="check-row"><input type="checkbox" data-save="prep-charge"><span>휴대폰 · 충전기 · 보조배터리</span></label>
+          <label class="check-row"><input type="checkbox" data-save="prep-weather"><span>걷기 편한 신발 · 날씨에 맞는 겉옷</span></label>
+          <label class="check-row"><input type="checkbox" data-save="prep-safety"><span>Safety tips 앱 알림 및 호텔 비상구 확인</span></label>
+          <label class="check-row"><input type="checkbox" data-save="prep-bag"><span>귀국 전 수하물 무게 · 액체류 정리</span></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">🛒</span><h3>쇼핑 메모 체크리스트</h3></div>
+        <div class="checklist">
+          <label class="check-row"><input type="checkbox" data-save="shop-drug"><span>드럭스토어 품목 · 가격 비교</span></label>
+          <label class="check-row"><input type="checkbox" data-save="shop-clothes"><span>GU / 유니클로 의류</span></label>
+          <label class="check-row"><input type="checkbox" data-save="shop-gift"><span>간식 · 선물</span></label>
+          <label class="check-row"><input type="checkbox" data-save="shop-tax"><span>면세 영수증 · 구매품 상태 확인</span></label>
+        </div>
+        <p class="small">체크 상태는 이 브라우저에 자동 저장됩니다.</p>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-food" aria-labelledby="nav-food">
+      <h2>식당 · 메뉴</h2>
+      <p class="section-lead">메뉴판 한자를 검색하고, 일본어를 점원에게 크게 보여주세요.</p>
+      <div class="search-row"><input id="menu-search" type="search" placeholder="예: 소고기, 타마고, 寿司" aria-label="메뉴 검색"></div>
+      <div class="filter-row" id="menu-filters" aria-label="메뉴 종류 필터"></div>
+      <div class="menu-list" id="menu-list"></div>
+      <div class="card">
+        <div class="card-title"><span class="icon">🏪</span><h3>편의점 라벨 읽기</h3></div>
+        <div class="menu-list">
+          <div class="menu-item"><div class="jp">消費期限</div><div class="meaning">소비기한 — 도시락·삼각김밥 등 안전하게 먹을 수 있는 기한</div></div>
+          <div class="menu-item"><div class="jp">賞味期限</div><div class="meaning">상미기한 — 과자·음료 등의 맛과 품질 기준 기한</div></div>
+          <div class="menu-item"><div class="jp">温めますか？</div><div class="meaning">데워드릴까요? → はい、お願いします (네, 부탁합니다) / 温めなくて大丈夫です (안 데워도 괜찮아요)</div></div>
+          <div class="menu-item"><div class="jp">ツナマヨ · 焼しゃけ · 紀州南高梅 · 昆布 · 牛カルビ · 鶏五目</div><div class="meaning">참치마요 · 구운 연어 · 매실 · 다시마 · 소갈비 · 닭고기 영양밥</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-phrases" aria-labelledby="nav-phrases">
+      <h2>회화 · 쇼핑</h2>
+      <p class="section-lead">상황을 눌러 펼치세요. 크게 보기 버튼으로 문장만 보여줄 수 있어요.</p>
+      <div class="card">
+        <div class="card-title"><span class="icon">💚</span><h3>민주가 먹고 싶었던 것 · 쇼핑 위시리스트</h3></div>
+        <p class="small">매장별로 펼쳐서 확인하고, 산 항목을 체크하세요. 체크 상태는 자동 저장됩니다.</p>
+        <div class="search-row"><input id="wishlist-search" type="search" placeholder="상품명이나 일본어로 검색" aria-label="위시리스트 검색"></div>
+        <div class="filter-row" id="wishlist-filters" aria-label="위시리스트 매장 필터"></div>
+        <p class="small" id="wishlist-progress" aria-live="polite"></p>
+        <div id="wishlist-list"></div>
+        <div class="notice">상품 취급·재고·가격은 매장과 시기에 따라 달라질 수 있습니다. 의약품은 성분·용법·금기 사항을 제품 표시와 약사 안내로 확인하세요.</div>
+      </div>
+      <details class="phrase-card" open>
+        <summary>🏨 호텔 체크인 · 짐 보관</summary>
+        <div class="phrase-body">
+          <div class="phrase"><div class="jp">チェックイン前ですが、荷物を預かってもらえますか？</div><div class="translation">체크인 전인데, 짐을 맡아 주실 수 있나요?<br>발음: 첵쿠인 마에데스가, 니모츠오 아즈캇테 모라에마스카?</div><div class="expected">예상 답변: はい、お預かりします (네, 맡아드리겠습니다)</div><div class="actions"><button class="mini-button primary show-jp" data-text="チェックイン前ですが、荷物を預かってもらえますか？">크게 보기</button><button class="mini-button copy-jp" data-text="チェックイン前ですが、荷物を預かってもらえますか？">복사</button></div></div>
+          <div class="phrase"><div class="jp">チェックインをお願いします。予約した［이름］です。</div><div class="translation">체크인 부탁합니다. 예약한 [이름]입니다.<br>발음: 첵쿠인오 오네가이시마스. 요야쿠시타 [이름]데스.</div><div class="expected">［이름］에 여권과 같은 영문 이름을 넣어 보여주세요.</div><div class="actions"><button class="mini-button primary show-jp" data-text="チェックインをお願いします。予約した［이름］です。">크게 보기</button><button class="mini-button copy-jp" data-text="チェックインをお願いします。予約した［이름］です。">복사</button></div></div>
+        </div>
+      </details>
+      <details class="phrase-card" open>
+        <summary>🍣 식당 · 초밥집 주문</summary>
+        <div class="phrase-body">
+          <div class="phrase"><div class="jp">二人です。</div><div class="translation">두 명입니다. · 발음: 후타리데스.</div><div class="expected">예상 답변: こちらへどうぞ (이쪽으로 오세요)</div><div class="actions"><button class="mini-button primary show-jp" data-text="二人です。">크게 보기</button><button class="mini-button copy-jp" data-text="二人です。">복사</button></div></div>
+          <div class="phrase"><div class="jp">テーブル席がいいです。</div><div class="translation">테이블석이 좋아요. · 발음: 테-부루세키가 이-데스.</div><div class="actions"><button class="mini-button primary show-jp" data-text="テーブル席がいいです。">크게 보기</button><button class="mini-button copy-jp" data-text="テーブル席がいいです。">복사</button></div></div>
+          <div class="phrase"><div class="jp">カウンターでもいいです。</div><div class="translation">카운터석도 괜찮아요. · 발음: 카운타-데모 이-데스.</div><div class="actions"><button class="mini-button primary show-jp" data-text="カウンターでもいいです。">크게 보기</button><button class="mini-button copy-jp" data-text="カウンターでもいいです。">복사</button></div></div>
+          <div class="phrase"><div class="jp">わさび抜きでお願いします。</div><div class="translation">와사비 빼고 부탁합니다. · 발음: 와사비 누키데 오네가이시마스.</div><div class="actions"><button class="mini-button primary show-jp" data-text="わさび抜きでお願いします。">크게 보기</button><button class="mini-button copy-jp" data-text="わさび抜きでお願いします。">복사</button></div></div>
+          <div class="phrase"><div class="jp">おすすめは何ですか？</div><div class="translation">추천 메뉴는 무엇인가요? · 발음: 오스스메와 난데스카?</div><div class="actions"><button class="mini-button primary show-jp" data-text="おすすめは何ですか？">크게 보기</button><button class="mini-button copy-jp" data-text="おすすめは何ですか？">복사</button></div></div>
+          <div class="phrase"><div class="jp">お会計をお願いします。</div><div class="translation">계산 부탁합니다. · 발음: 오카이케이오 오네가이시마스.</div><div class="actions"><button class="mini-button primary show-jp" data-text="お会計をお願いします。">크게 보기</button><button class="mini-button copy-jp" data-text="お会計をお願いします。">복사</button></div></div>
+        </div>
+      </details>
+      <details class="phrase-card" open>
+        <summary>🛍️ 쇼핑 · 면세</summary>
+        <div class="phrase-body">
+          <div class="phrase"><div class="jp">免税（タックスフリー）はできますか？</div><div class="translation">면세 가능한가요? · 발음: 멘제이(탁쿠스후리-)와 데키마스카?</div><div class="actions"><button class="mini-button primary show-jp" data-text="免税（タックスフリー）はできますか？">크게 보기</button><button class="mini-button copy-jp" data-text="免税（タックスフリー）はできますか？">복사</button></div></div>
+          <div class="phrase"><div class="jp">免税レジはどこですか？</div><div class="translation">면세 계산대는 어디인가요? · 발음: 멘제이 레지와 도코데스카?</div><div class="actions"><button class="mini-button primary show-jp" data-text="免税レジはどこですか？">크게 보기</button><button class="mini-button copy-jp" data-text="免税レジはどこですか？">복사</button></div></div>
+          <div class="phrase"><div class="jp">袋はいりません。</div><div class="translation">봉투는 필요 없어요. · 발음: 후쿠로와 이리마센.</div><div class="actions"><button class="mini-button primary show-jp" data-text="袋はいりません。">크게 보기</button><button class="mini-button copy-jp" data-text="袋はいりません。">복사</button></div></div>
+          <div class="phrase"><div class="jp">袋をください。</div><div class="translation">봉투 주세요. · 발음: 후쿠로오 쿠다사이.</div><div class="actions"><button class="mini-button primary show-jp" data-text="袋をください。">크게 보기</button><button class="mini-button copy-jp" data-text="袋をください。">복사</button></div></div>
+          <div class="phrase"><div class="jp">クレジットカード（タッチ決済）でお願いします。</div><div class="translation">신용카드(터치 결제)로 할게요. · 발음: 쿠레짓토 카-도(탓치 켓사이)데 오네가이시마스.</div><div class="actions"><button class="mini-button primary show-jp" data-text="クレジットカード（タッチ決済）でお願いします。">크게 보기</button><button class="mini-button copy-jp" data-text="クレジットカード（タッチ決済）でお願いします。">복사</button></div></div>
+        </div>
+      </details>
+      <div class="card">
+        <div class="card-title"><span class="icon">🧾</span><h3>면세 안내 · 출국 전 확인</h3></div>
+        <p class="small">일본의 면세 제도는 2026년 11월 개편이 예정/시행된 시점의 제도입니다. 환급 방식과 적용 절차는 구매일·매장·공항 안내에 따라 달라질 수 있으니 아래 내용은 확인용 체크리스트로 사용하고, 공식 최신 안내를 우선하세요.</p>
+        <div class="tax-list">
+          <div class="tax-row"><b>1.</b><span>면세 가능 매장인지, 구매 대상·최소 금액·결제 및 환급 절차가 무엇인지 결제 전에 확인.</span></div>
+          <div class="tax-row"><b>2.</b><span>매장 안내에 따라 여권 제시 및 구매 기록/영수증을 챙기고, 면세품의 포장·개봉 조건 확인.</span></div>
+          <div class="tax-row"><b>3.</b><span>출국 시 여권, 영수증, 구매품을 준비해 공항 세관의 반출 확인 절차를 따르세요.</span></div>
+          <div class="tax-row"><b>4.</b><span>액체류 100ml 초과 제품은 보안검색·위탁수하물 규정에 유의하고, 위탁수하물에 넣기 전 세관 확인이 필요한지 항공사/공항에 확인.</span></div>
+        </div>
+        <div class="notice">면세·환급 세부 규칙은 변경될 수 있습니다. 구매 시 매장과 일본 세관·공항의 최신 공식 안내를 반드시 확인하세요.</div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-tools" aria-labelledby="nav-tools">
+      <h2>계산기 · 안전</h2>
+      <p class="section-lead">인터넷 연결 없이도 환율 계산과 전화번호 확인이 가능합니다.</p>
+      <div class="card">
+        <div class="card-title"><span class="icon">💴</span><h3>엔화 → 원화 계산기</h3></div>
+        <div class="calculator-grid">
+          <div><label for="yen-input">가격 (엔)</label><input class="input-field" id="yen-input" type="number" inputmode="decimal" min="0" step="1" value="1000"></div>
+          <div><label for="rate-input">환율 (원 / 100엔)</label><input class="input-field" id="rate-input" type="number" inputmode="decimal" min="0" step="0.01" value="820"></div>
+        </div>
+        <div class="calc-result" aria-live="polite"><strong id="won-result">약 8,200원</strong><span id="yen-result">세전 입력 금액: 1,000엔</span></div>
+        <div class="tax-buttons"><button type="button" data-tax="1.08">세전 +8% · 식품/테이크아웃</button><button type="button" data-tax="1.10">세전 +10% · 일반/매장 식사</button></div>
+        <p class="small">버튼은 세전 금액에 소비세를 더해 예상 세후 금액을 계산합니다. 실제 표시·세금은 품목/매장에 따라 다를 수 있어요.</p>
+        <div class="reference-grid" aria-label="빠른 환율 참조">
+          <div class="reference"><b>100엔</b>820원</div><div class="reference"><b>500엔</b>4,100원</div><div class="reference"><b>1,000엔</b>8,200원</div>
+          <div class="reference"><b>3,000엔</b>24,600원</div><div class="reference"><b>5,000엔</b>41,000원</div><div class="reference"><b>10,000엔</b>82,000원</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">🛟</span><h3>지진 · 재난 안전</h3></div>
+        <p class="small">일본 관광청 재난 안내 앱 <b>Safety tips</b>를 미리 설치하고 알림을 켜두세요.</p>
+        <div class="tax-list">
+          <div class="tax-row"><b>1.</b><span>흔들리는 동안 머리를 보호하고 창문·가구에서 떨어지세요. 엘리베이터는 사용하지 말고, 흔들림이 멈춘 뒤 안내에 따라 이동합니다.</span></div>
+          <div class="tax-row"><b>2.</b><span>아케이드·상가에서는 간판·유리·낙하물을 조심하고, 안전이 확보되면 넓은 공간이나 지정 대피 장소로 이동하세요.</span></div>
+          <div class="tax-row"><b>3.</b><span>체크인 직후 객실 비상구·대피 경로와 호텔의 재난 안내를 확인하세요.</span></div>
+          <div class="tax-row"><b>4.</b><span>여행 일정은 시내와 해안 평지 중심이며 아소산 등 활화산·산간 지역은 포함하지 않았습니다. 해안에서는 쓰나미 경보 시 즉시 높은 곳으로 대피하세요.</span></div>
+        </div>
+        <div class="notice green">안전한 야외 대피가 가능한 상황에서만 이동하세요. 현지 재난 경보와 시설 직원의 지시를 우선 따릅니다.</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">📞</span><h3>긴급 연락처</h3></div>
+        <div class="contact-list">
+          <div class="contact"><div><div class="contact-name">주후쿠오카 대한민국 총영사관</div><div class="contact-number">+81-92-771-0461</div></div><a class="call-button" href="tel:+81927710461">전화</a></div>
+          <div class="contact"><div><div class="contact-name">외교부 영사콜센터 · 24시간</div><div class="contact-number">+82-2-3210-0404</div></div><a class="call-button" href="tel:+82232100404">전화</a></div>
+          <div class="contact"><div><div class="contact-name">일본 경찰</div><div class="contact-number">110</div></div><a class="call-button" href="tel:110">전화</a></div>
+          <div class="contact"><div><div class="contact-name">일본 구급 · 소방</div><div class="contact-number">119</div></div><a class="call-button" href="tel:119">전화</a></div>
+        </div>
+        <p class="footnote">긴급 상황에서는 현지 긴급번호를 이용하세요. 국가 간 통화 요금이 적용될 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="주요 메뉴">
+    <button class="nav-button active" id="nav-schedule" data-panel="panel-schedule"><span class="nav-icon">🗓️</span><span>일정</span></button>
+    <button class="nav-button" id="nav-food" data-panel="panel-food"><span class="nav-icon">🍣</span><span>식당·메뉴</span></button>
+    <button class="nav-button" id="nav-phrases" data-panel="panel-phrases"><span class="nav-icon">🗣️</span><span>회화·쇼핑</span></button>
+    <button class="nav-button" id="nav-tools" data-panel="panel-tools"><span class="nav-icon">🧮</span><span>계산기·안전</span></button>
+  </nav>
+
+  <div class="modal" id="phrase-modal" role="dialog" aria-modal="true" aria-label="일본어 문장 크게 보기">
+    <div class="modal-content"><div class="modal-label">점원에게 보여주세요</div><div class="modal-jp" id="modal-jp"></div><button class="modal-close" id="modal-close">닫기</button></div>
+  </div>
+  <div class="footnote" style="max-width:760px;margin:0 auto 15px;padding:0 16px">이 페이지는 개인 여행 참고용이며, 운행·영업·환율·세관 규정은 변경될 수 있습니다. 방문 전 공식 정보를 확인하세요.</div>
+
+  <script>
+    (function () {
+      "use strict";
+      var dictionary = [
+        { category: "초밥", jp: "寿司 / お寿司", reading: "스시 / 오스시", meaning: "초밥" },
+        { category: "초밥", jp: "回転寿司", reading: "카이텐즈시", meaning: "회전초밥" },
+        { category: "초밥", jp: "握り", reading: "니기리", meaning: "쥐초밥" },
+        { category: "초밥", jp: "牛肉握り / 肉寿司", reading: "규니쿠 니기리 / 니쿠즈시", meaning: "소고기 초밥 / 고기 초밥" },
+        { category: "초밥", jp: "ローストビーフ", reading: "로스트비프", meaning: "로스트비프" },
+        { category: "초밥", jp: "ハンバーグ", reading: "함바-구", meaning: "함박" },
+        { category: "초밥", jp: "玉子", reading: "타마고", meaning: "계란 (초밥)" },
+        { category: "초밥", jp: "まぐろ", reading: "마구로", meaning: "참치" },
+        { category: "초밥", jp: "サーモン", reading: "사몬", meaning: "연어" },
+        { category: "초밥", jp: "えび", reading: "에비", meaning: "새우" },
+        { category: "초밥", jp: "いか", reading: "이카", meaning: "오징어" },
+        { category: "초밥", jp: "たこ", reading: "타코", meaning: "문어" },
+        { category: "초밥", jp: "わさび抜き", reading: "와사비 누키", meaning: "와사비 빼고" },
+        { category: "초밥", jp: "シャリ小さめ", reading: "샤리 치이사메", meaning: "초밥 밥 적게" },
+        { category: "고기·덮밥·면", jp: "牛肉", reading: "규니쿠", meaning: "소고기" },
+        { category: "고기·덮밥·면", jp: "あか牛", reading: "아카우시", meaning: "구마모토 적우" },
+        { category: "고기·덮밥·면", jp: "豚肉", reading: "부타니쿠", meaning: "돼지고기" },
+        { category: "고기·덮밥·면", jp: "鶏肉", reading: "토리니쿠", meaning: "닭고기" },
+        { category: "고기·덮밥·면", jp: "とんかつ", reading: "돈카츠", meaning: "돈카츠" },
+        { category: "고기·덮밥·면", jp: "ロース", reading: "로스", meaning: "등심" },
+        { category: "고기·덮밥·면", jp: "ヒレ", reading: "히레", meaning: "안심" },
+        { category: "고기·덮밥·면", jp: "唐揚げ", reading: "카라아게", meaning: "일본식 닭튀김" },
+        { category: "고기·덮밥·면", jp: "焼き鳥", reading: "야키토리", meaning: "닭꼬치" },
+        { category: "고기·덮밥·면", jp: "焼肉", reading: "야키니쿠", meaning: "고기구이" },
+        { category: "고기·덮밥·면", jp: "牛丼", reading: "규동", meaning: "소고기덮밥" },
+        { category: "고기·덮밥·면", jp: "親子丼", reading: "오야코동", meaning: "닭고기 계란덮밥" },
+        { category: "고기·덮밥·면", jp: "カツ丼", reading: "카츠동", meaning: "돈카츠덮밥" },
+        { category: "고기·덮밥·면", jp: "ラーメン", reading: "라멘", meaning: "라멘" },
+        { category: "고기·덮밥·면", jp: "うどん", reading: "우동", meaning: "우동" },
+        { category: "고기·덮밥·면", jp: "太平燕", reading: "타이피엔", meaning: "구마모토 명물 당면탕" }
+      ];
+      var categories = ["전체", "초밥", "고기·덮밥·면"];
+      var selectedCategory = "전체";
+      var menuList = document.getElementById("menu-list");
+      var menuSearch = document.getElementById("menu-search");
+      var filters = document.getElementById("menu-filters");
+      var modal = document.getElementById("phrase-modal");
+      var modalText = document.getElementById("modal-jp");
+      var lastFocus = null;
+      var numberFormat = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 0 });
+      var wishlist = [
+        { store: "KALDI", items: [
+          { name: "빵에 발라 굽는 스프레드", detail: "식빵에 발라 토스터에 구워 먹는 퀸아망 맛 스프레드." },
+          { name: "시지미 스프", jp: "しじみスープ", detail: "재첩 베이스 농축 액상 스프. 파스타나 국물 요리에 활용." }
+        ] },
+        { store: "로손 · LAWSON", items: [
+          { name: "모찌뿌요", jp: "もちぷよ", detail: "쫀득한 슈 안에 홋카이도 생크림이 들어간 디저트." },
+          { name: "모찌롤", jp: "もち食感ロール", detail: "쫀득한 시트에 홋카이도산 생크림을 넣은 롤케이크." },
+          { name: "모찌리토시타 시로이 타이야키", jp: "もっちりとした白いたい焼き", detail: "커스터드 크림이 든 쫀득한 하얀 붕어빵 모양 디저트." },
+          { name: "미타라시 당고", jp: "みたらし団子", detail: "간장 베이스 소스를 입힌 쫀득한 경단 꼬치." },
+          { name: "가르보 초콜릿", jp: "galbo", detail: "손에 잘 묻지 않는 바삭하고 꾸덕한 메이지 초콜릿 스낵(오리지널·딸기맛 등)." },
+          { name: "가라아게군", jp: "からあげクン", detail: "로손의 시그니처 치킨 너겟." },
+          { name: "타마고산도", jp: "たまごサンド", detail: "진하고 부드러운 계란 샐러드 샌드위치." },
+          { name: "피자 포테이토 맛 치타라", jp: "なめらかチータラ ピザポテトの風味", detail: "기간 한정 제품. 치즈와 대구살에 피자 포테이토 풍미를 더한 나토리 안주." },
+          { name: "타카치호 목장 카페오레", jp: "高千穂牧場 カフェ・オ・レ", detail: "생유 72% 함유로 소개되는 달콤한 병 커피우유. 타마고산도와 함께 먹기." }
+        ] },
+        { store: "패밀리마트 · FamilyMart", items: [
+          { name: "수플레 푸딩", jp: "スフレ・プリン", detail: "푸딩 위에 수플레 치즈케이크를 올린 시그니처 디저트.", price: "334엔 · 세금 포함 약 360엔(참고 가격)" }
+        ] },
+        { store: "세븐일레븐 · 7-Eleven", items: [
+          { name: "바삭한 대학고구마", jp: "カリッと大学いも", detail: "달콤하고 바삭한 고구마 맛탕 스낵.", price: "약 1,800원(참고 가격)" },
+          { name: "슈가버터 샌드 트리", jp: "シュガーバターの木", detail: "시리얼 쿠키 사이에 화이트 밀키 쇼콜라를 샌드한 과자.", price: "1봉지 300엔(참고 가격)" },
+          { name: "오하요 브륄레 아이스크림", jp: "OHAYO BRULEE", detail: "바삭한 카라멜 코팅과 커스터드 아이스크림." },
+          { name: "편의점 오뎅", jp: "おでん", detail: "겨울철 따뜻한 어묵. 무·곤약·어묵 등을 골라 담기." },
+          { name: "낫또 김밥", jp: "納豆巻", detail: "김과 밥이 분리 포장되어 먹기 직전에 말아 먹는 김밥.", price: "198엔(참고 가격)" },
+          { name: "슈크림 붕어빵 모찌", jp: "しろもちたい焼き カスタードクリーム", detail: "쫀득한 하얀 반죽에 커스터드 크림이 든 디저트.", price: "158엔(참고 가격)" },
+          { name: "문어 & 브로콜리 바질 샐러드", jp: "たことブロッコリー バジルサラダ", detail: "문어·브로콜리·감자를 바질 소스에 버무린 델리 샐러드.", price: "약 2,700원(참고 가격)" }
+        ] },
+        { store: "드럭스토어 · 돈키호테", items: [
+          { name: "샤론파스", jp: "サロンパス", detail: "80매입 제품 등 파스 종류와 매수를 확인." },
+          { name: "로키소닌 EX 테이프", jp: "ロキソニンEX テープ", detail: "진통·소염 성분이 있는 외용 테이프. 성분·주의사항 확인.", price: "21매입(참고)" },
+          { name: "브레스 케어", jp: "ブレスケア", detail: "민트 캡슐형 구강 케어 제품. 본품·리필 제품 확인." },
+          { name: "아네론 니스캡", jp: "アネロン ニスキャップ", detail: "멀미약. 복용 횟수·연령·금기 사항을 제품 표시로 확인." },
+          { name: "시미토리 레스큐", jp: "シミとりレスキュー", detail: "휴대용 얼룩 제거제. 얼룩 종류와 사용 가능한 소재를 확인." },
+          { name: "고바야시 변기 탈취제", jp: "1滴消臭元", detail: "변기에 한두 방울 사용하는 에티켓 탈취제." },
+          { name: "퀄리티 퍼스트 더마 레이저 슈퍼 VC100 마스크", jp: "QUALITY 1st", detail: "비타민 C 계열 성분의 페이스 마스크. 피부 적합성과 사용법 확인." },
+          { name: "페라쿠T 세립 쿨", jp: "ペラックT細粒クール", detail: "목 불편 증상에 사용하는 일반의약품. 성분·복용법·금기 확인." },
+          { name: "페어아크네 크림 W", jp: "ペアアクネクリームW", detail: "여드름 치료용 외용제. 성분·사용 부위·사용법 확인." },
+          { name: "나메라카카토 스틱 풋크림", jp: "なめらかかと スティック", detail: "손에 덜 묻히고 바르는 스틱형 발뒤꿈치 보습 케어." },
+          { name: "피멜 우소츠키 마스카라", jp: "pdc ピメル うそつきマスカラ", detail: "메탈 콤 브러시 타입 마스카라." },
+          { name: "큐큣토 클리어 제균 주방세제", jp: "キュキュット クリア除菌", detail: "가오(Kao) 주방세제. 용량과 액체류 포장 확인." },
+          { name: "니혼노 메이토 입욕제", jp: "日本の名湯", detail: "일본 온천 콘셉트 입욕제 세트.", price: "10개입(참고)" }
+        ] },
+        { store: "슈퍼마켓 · 마트", items: [
+          { name: "쿠라콘 시오콘부", jp: "くらこん 塩こんぶ", detail: "염장 다시마. 주먹밥·파스타·오이무침 등에 활용." },
+          { name: "닛신 웰나 가라아게 파우더", jp: "日清製粉ウェルナ からあげ粉", detail: "집에서 일본식 닭튀김을 만들 때 쓰는 가라아게 가루. 간장맛·갈릭맛 확인." }
+        ] },
+        { store: "니토리 · NITORI", items: [
+          { name: "초경량 도자기 그릇", detail: "가볍고 심플한 식기. 전자레인지·식기세척기 사용 가능 여부를 제품 표시로 확인.", note: "시내 아뮤플라자 인근 또는 근교 매장 취급 여부 확인." }
+        ] },
+        { store: "무인양품 · MUJI", items: [
+          { name: "전자레인지용 덮개", detail: "전자레인지 사용 가능한 뚜껑인지 제품 표시 확인." },
+          { name: "입욕제", detail: "해염 배스솔트(플로럴 허브 향), 약용 온감 입욕제(유자 향) 등.", price: "690엔 / 890엔(참고 가격)" }
+        ] },
+        { store: "스탠다드 프로덕트", items: [
+          { name: "블랙 보냉 에코백", detail: "탄탄한 대용량 보냉 장바구니. 크기와 보냉 성능을 매장에서 확인." },
+          { name: "실리콘 스펀지", detail: "실리콘 수세미 3개입.", price: "300엔 · 세금 포함 330엔(참고 가격)" }
+        ] },
+        { store: "세리아 · 100엔샵", items: [
+          { name: "고양이 & 삼각김밥 모양 미니 종지", detail: "100엔대 소형 접시. 디자인과 재고 확인." },
+          { name: "산리오 색칠북 & 지워지는 색연필", detail: "어린이용 색칠북과 지워지는 색연필." }
+        ] },
+        { store: "한국 출국 시 공항 면세점", items: [
+          { name: "이삭토스트 소스 잼", detail: "일본 현지 상품이 아닌 한국 출국 전 공항 면세점 구매 메모." }
+        ] }
+      ];
+      var selectedStore = "전체";
+      var wishlistSearch = document.getElementById("wishlist-search");
+      var wishlistFilters = document.getElementById("wishlist-filters");
+      var wishlistList = document.getElementById("wishlist-list");
+      var wishlistProgress = document.getElementById("wishlist-progress");
+      var wishlistItemCount = wishlist.reduce(function (count, group) { return count + group.items.length; }, 0);
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+        });
+      }
+
+      function renderFilters() {
+        filters.innerHTML = categories.map(function (category) {
+          return '<button type="button" class="filter-button' + (category === selectedCategory ? " active" : "") + '" data-category="' + escapeHtml(category) + '">' + escapeHtml(category) + "</button>";
+        }).join("");
+      }
+
+      function renderMenu() {
+        var term = menuSearch.value.trim().toLocaleLowerCase();
+        var results = dictionary.filter(function (item) {
+          var matchesCategory = selectedCategory === "전체" || item.category === selectedCategory;
+          var searchText = [item.jp, item.reading, item.meaning, item.category].join(" ").toLocaleLowerCase();
+          return matchesCategory && (!term || searchText.indexOf(term) !== -1);
+        });
+        if (!results.length) {
+          menuList.innerHTML = '<div class="empty">검색 결과가 없습니다. 다른 단어로 찾아보세요.</div>';
+          return;
+        }
+        menuList.innerHTML = results.map(function (item) {
+          return '<article class="menu-item"><div class="menu-top"><div><div class="jp">' + escapeHtml(item.jp) + '</div><div class="pronunciation">' + escapeHtml(item.reading) + '</div></div><div class="actions"><button type="button" class="mini-button primary show-jp" data-text="' + escapeHtml(item.jp) + '">크게</button><button type="button" class="mini-button copy-jp" data-text="' + escapeHtml(item.jp) + '">복사</button></div></div><div class="meaning">' + escapeHtml(item.meaning) + '</div></article>';
+        }).join("");
+      }
+
+      function renderWishlistFilters() {
+        var stores = ["전체"].concat(wishlist.map(function (group) { return group.store; }));
+        wishlistFilters.innerHTML = stores.map(function (store) {
+          return '<button type="button" class="filter-button' + (store === selectedStore ? " active" : "") + '" data-wishlist-store="' + escapeHtml(store) + '">' + escapeHtml(store) + "</button>";
+        }).join("");
+      }
+
+      function renderWishlist() {
+        var term = wishlistSearch.value.trim().toLocaleLowerCase();
+        var completed = 0;
+        var visibleCount = 0;
+        var groupsHtml = wishlist.filter(function (group) {
+          return selectedStore === "전체" || group.store === selectedStore;
+        }).map(function (group) {
+          var items = group.items.filter(function (item) {
+            var searchable = [group.store, item.name, item.jp || "", item.detail, item.price || "", item.note || ""].join(" ").toLocaleLowerCase();
+            return !term || searchable.indexOf(term) !== -1;
+          });
+          if (!items.length) return "";
+          visibleCount += items.length;
+          var checkedInGroup = 0;
+          var itemHtml = items.map(function (item) {
+            var id = "wishlist-" + wishlistItemCount + "-" + wishlist.indexOf(group) + "-" + group.items.indexOf(item);
+            var checked = false;
+            try { checked = localStorage.getItem("kumamoto-guide-" + id) === "true"; } catch (error) { /* Storage may be disabled in private browsing. */ }
+            if (checked) { completed += 1; checkedInGroup += 1; }
+            var jpHtml = item.jp ? ' <span class="jp">' + escapeHtml(item.jp) + "</span>" : "";
+            var extras = [item.price || "", item.note || ""].filter(Boolean).join(" · ");
+            return '<div class="wishlist-item"><label class="check-row"><input type="checkbox" data-save="' + id + '"' + (checked ? " checked" : "") + '><span>' + escapeHtml(item.name) + jpHtml + '</span></label><div class="wishlist-detail">' + escapeHtml(item.detail) + (extras ? "<br>" + escapeHtml(extras) : "") + "</div></div>";
+          }).join("");
+          return '<details class="wishlist-category"' + (term ? " open" : "") + '><summary>' + escapeHtml(group.store) + '<span class="wishlist-count">' + checkedInGroup + " / " + items.length + ' 체크</span></summary><div class="wishlist-category-body">' + itemHtml + "</div></details>";
+        }).join("");
+        wishlistProgress.textContent = "전체 " + completed + " / " + wishlistItemCount + "개 체크 완료" + (term ? " · 검색 결과 " + visibleCount + "개" : "");
+        wishlistList.innerHTML = groupsHtml || '<div class="empty">검색 결과가 없습니다. 다른 단어로 찾아보세요.</div>';
+      }
+
+      function updateWishlistProgress() {
+        var completed = 0;
+        wishlist.forEach(function (group, groupIndex) {
+          group.items.forEach(function (item, itemIndex) {
+            var key = "kumamoto-guide-wishlist-" + wishlistItemCount + "-" + groupIndex + "-" + itemIndex;
+            try { if (localStorage.getItem(key) === "true") completed += 1; } catch (error) { /* Storage may be disabled in private browsing. */ }
+          });
+        });
+        var visibleCount = wishlistList.querySelectorAll(".wishlist-item").length;
+        wishlistProgress.textContent = "전체 " + completed + " / " + wishlistItemCount + "개 체크 완료" + (wishlistSearch.value.trim() ? " · 검색 결과 " + visibleCount + "개" : "");
+      }
+
+      function showModal(text, trigger) {
+        lastFocus = trigger;
+        modalText.textContent = text;
+        modal.classList.add("open");
+        document.getElementById("modal-close").focus();
+      }
+      function hideModal() {
+        modal.classList.remove("open");
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+      function fallbackCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        if (!copied) throw new Error("Copy command failed");
+      }
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            window.alert("일본어 문장을 복사했어요.");
+          }).catch(function () {
+            try { fallbackCopy(text); window.alert("일본어 문장을 복사했어요."); }
+            catch (error) { window.alert("복사할 수 없어요. 문장을 길게 눌러 선택해 주세요."); }
+          });
+        } else {
+          try { fallbackCopy(text); window.alert("일본어 문장을 복사했어요."); }
+          catch (error) { window.alert("복사할 수 없어요. 문장을 길게 눌러 선택해 주세요."); }
+        }
+      }
+
+      filters.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-category]");
+        if (!button) return;
+        selectedCategory = button.getAttribute("data-category");
+        renderFilters();
+        renderMenu();
+      });
+      menuSearch.addEventListener("input", renderMenu);
+      wishlistFilters.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-wishlist-store]");
+        if (!button) return;
+        selectedStore = button.getAttribute("data-wishlist-store");
+        renderWishlistFilters();
+        renderWishlist();
+      });
+      wishlistSearch.addEventListener("input", renderWishlist);
+      document.addEventListener("click", function (event) {
+        var showButton = event.target.closest(".show-jp");
+        if (showButton) showModal(showButton.getAttribute("data-text"), showButton);
+        var copyButton = event.target.closest(".copy-jp");
+        if (copyButton) copyText(copyButton.getAttribute("data-text"));
+      });
+      wishlistList.addEventListener("change", function (event) {
+        var input = event.target.closest('input[type="checkbox"][data-save]');
+        if (!input) return;
+        try {
+          localStorage.setItem("kumamoto-guide-" + input.getAttribute("data-save"), String(input.checked));
+          var group = input.closest(".wishlist-category");
+          var groupInputs = group.querySelectorAll('input[type="checkbox"]');
+          var groupChecked = group.querySelectorAll('input[type="checkbox"]:checked').length;
+          group.querySelector(".wishlist-count").textContent = groupChecked + " / " + groupInputs.length + " 체크";
+          updateWishlistProgress();
+        } catch (error) {
+          window.alert("이 브라우저에서는 체크 상태를 저장할 수 없습니다.");
+        }
+      });
+      document.getElementById("modal-close").addEventListener("click", hideModal);
+      modal.addEventListener("click", function (event) { if (event.target === modal) hideModal(); });
+      document.addEventListener("keydown", function (event) { if (event.key === "Escape" && modal.classList.contains("open")) hideModal(); });
+
+      document.querySelectorAll(".nav-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          document.querySelectorAll(".nav-button").forEach(function (item) { item.classList.toggle("active", item === button); });
+          document.querySelectorAll(".tab-panel").forEach(function (panel) { panel.classList.toggle("active", panel.id === button.getAttribute("data-panel")); });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+      document.querySelectorAll(".day-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          document.querySelectorAll(".day-button").forEach(function (item) {
+            var active = item === button;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll(".day-content").forEach(function (day) { day.classList.toggle("active", day.id === button.getAttribute("data-day")); });
+        });
+      });
+      renderWishlistFilters();
+      renderWishlist();
+      document.querySelectorAll("[data-save]").forEach(function (input) {
+        if (input.closest("#wishlist-list")) return;
+        var key = "kumamoto-guide-" + input.getAttribute("data-save");
+        try { input.checked = localStorage.getItem(key) === "true"; } catch (error) { /* Storage may be disabled in private browsing. */ }
+        input.addEventListener("change", function () {
+          try { localStorage.setItem(key, String(input.checked)); } catch (error) { window.alert("이 브라우저에서는 체크 상태를 저장할 수 없습니다."); }
+        });
+      });
+
+      var yenInput = document.getElementById("yen-input");
+      var rateInput = document.getElementById("rate-input");
+      var yenResult = document.getElementById("yen-result");
+      var wonResult = document.getElementById("won-result");
+      function formatYen(value) {
+        return numberFormat.format(Math.round(value)) + "엔";
+      }
+      function updateCalculator(multiplier) {
+        var yen = Math.max(0, Number(yenInput.value) || 0);
+        var rate = Math.max(0, Number(rateInput.value) || 0);
+        var afterTax = yen * (multiplier || 1);
+        yenResult.textContent = (multiplier ? "세후 예상: " : "세전 입력 금액: ") + formatYen(afterTax);
+        wonResult.textContent = "약 " + numberFormat.format(Math.round(afterTax * rate / 100)) + "원";
+      }
+      yenInput.addEventListener("input", function () { updateCalculator(1); });
+      rateInput.addEventListener("input", function () { updateCalculator(1); });
+      document.querySelectorAll("[data-tax]").forEach(function (button) {
+        button.addEventListener("click", function () { updateCalculator(Number(button.getAttribute("data-tax"))); });
+      });
+
+      var tripDate = new Date(2026, 11, 20);
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var difference = Math.ceil((tripDate.getTime() - today.getTime()) / 86400000);
+      var dday = document.getElementById("dday");
+      dday.textContent = difference > 0 ? "여행 D-" + difference : (difference === 0 ? "오늘 출발!" : "즐거운 여행 되세요");
+
+      renderFilters();
+      renderMenu();
+      updateCalculator(1);
+    }());
+  </script>
+</body>
+</html>
