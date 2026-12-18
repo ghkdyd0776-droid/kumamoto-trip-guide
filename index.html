@@ -37,7 +37,7 @@
     .lead { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
     .card { margin: 10px 0; padding: 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); box-shadow: var(--shadow); }
     .hero { position: relative; overflow: hidden; padding: 19px; border: 0; background: linear-gradient(130deg,#245c49,#397b63); color: white; }
-    .hero:after { position: absolute; right: 7px; bottom: -19px; color: rgba(255,255,255,.09); content: "熊本"; font-size: 84px; font-weight: 900; }
+    .hero:after { position: absolute; right: 7px; bottom: -19px; color: rgba(255,255,255,.09); content: "구마모토"; font-size: 68px; font-weight: 900; }
     .hero h2, .hero p, .hero-pills { position: relative; z-index: 1; }
     .hero p { color: #e3f0e8; font-size: 12px; }
     .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
@@ -63,6 +63,23 @@
     .time { display: block; margin-bottom: 3px; font-size: 13px; font-weight: 900; }
     .schedule-name { font-size: 14px; font-weight: 800; }
     .schedule-desc { margin: 3px 0 0; color: #58655e; font-size: 12px; }
+    .schedule-controls { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .schedule-controls .mini-button { min-height: 31px; }
+    .schedule-footer { margin-top: 11px; padding-top: 10px; border-top: 1px solid #efede7; }
+    .schedule-tools { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+    .schedule-tools button, .editor-actions button { min-height: 40px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: white; font-size: 11px; font-weight: 800; }
+    .schedule-tools .primary, .editor-actions .primary { border-color: var(--green); background: var(--green); color: white; }
+    .schedule-json { width: 100%; min-height: 110px; margin-top: 9px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; resize: vertical; font: 11px/1.5 ui-monospace, Consolas, monospace; }
+    .editor-modal { position: fixed; z-index: 25; inset: 0; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(18,30,24,.72); }
+    .editor-modal.open { display: flex; }
+    .editor-box { width: min(100%,560px); max-height: 92vh; overflow-y: auto; padding: 17px; border-radius: 17px; background: var(--card); }
+    .editor-box h3 { margin-bottom: 10px; }
+    .editor-fields { display: grid; gap: 8px; }
+    .editor-fields label { display: grid; gap: 3px; color: var(--muted); font-size: 11px; font-weight: 750; }
+    .editor-fields input, .editor-fields textarea, .editor-fields select { width: 100%; min-height: 39px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); font: inherit; font-size: 13px; }
+    .editor-fields textarea { min-height: 76px; resize: vertical; }
+    .editor-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .editor-actions .delete { margin-right: auto; color: #9c3434; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .badge { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 7px; border-radius: 7px; font-size: 10px; font-weight: 800; }
     .zone-1 { background: #e7f2e8; color: #356a3e; }
@@ -158,13 +175,13 @@
 <body>
   <header class="topbar">
     <div class="top-inner">
-      <div class="brand-line"><p class="brand">熊本 · 구마모토 가이드</p><span class="dday" id="dday">여행 준비 중</span></div>
+      <div class="brand-line">      <p class="brand">구마모토 여행 가이드</p><span class="dday" id="dday">여행 준비 중</span></div>
       <div class="dashboard" aria-label="여행 요약">
         <span class="dash-chip">12.20 일 – 12.23 수 · 2명</span>
         <span class="dash-chip">💴 기준 100엔 = 820원</span>
         <span class="dash-chip">💳 트래블카드 50,000엔</span>
         <span class="dash-chip">💵 현금 7,000엔</span>
-        <span class="dash-chip">✈️ PUS ↔ KMJ · 이스타항공</span>
+        <span class="dash-chip">✈️ 김해국제공항 ↔ 구마모토공항 · 이스타항공</span>
       </div>
     </div>
   </header>
@@ -176,7 +193,7 @@
         <p>정화 · 김민주 부부 여행 — 이동은 가볍게, 쇼핑은 권역별로</p>
         <div class="hero-pills">
           <span>✈️ 12/20 도착 13:25</span><span>✈️ 12/23 출발 14:30</span>
-          <span>🏨 그리드 프리미엄 호텔</span><span>🧳 위탁 15kg / 1인</span>
+          <span>🏨 그리드 프리미엄 호텔</span><span>🧳 위탁 15킬로그램 / 1인</span>
           <span>♨️ 숙박세 200엔/인/박 · 2명 3박 1,200엔</span>
         </div>
       </div>
@@ -187,6 +204,17 @@
         <button class="day-tab" role="tab" aria-selected="false" data-day="day4">4일차 · 수</button>
       </div>
       <div id="schedule-days"></div>
+      <div class="card">
+        <div class="card-heading"><span class="icon">🗂️</span><h3>일정 백업 · 복원</h3></div>
+        <p class="small">일정은 이 브라우저에 자동 저장됩니다. 아래에서 일정 자료를 복사해 백업하거나, 붙여넣어 불러올 수 있습니다.</p>
+        <div class="schedule-tools">
+          <button type="button" class="primary" id="schedule-export">일정 자료 만들기</button>
+          <button type="button" id="schedule-copy">자료 복사</button>
+          <button type="button" id="schedule-import">자료 불러오기</button>
+          <button type="button" id="schedule-reset">기본 일정 초기화</button>
+        </div>
+        <textarea class="schedule-json" id="schedule-json" aria-label="일정 자료 백업 및 불러오기" placeholder="일정 자료를 만들거나 받은 내용을 여기에 붙여넣으세요."></textarea>
+      </div>
       <div class="card">
         <div class="card-heading"><span class="icon">🧭</span><h3>권역 · 결제 표시</h3></div>
         <div class="badges"><span class="badge zone-1">1권역 시모토리·신시가이</span><span class="badge zone-2">2권역 신마치</span><span class="badge zone-3">3권역 구마모토역</span><span class="badge zone-air">공항·이동</span></div>
@@ -240,7 +268,7 @@
         <div class="tax-list">
           <div class="shop-item"><b>1 · 매장에서 확인:</b> 여권 제시, 구매 등록, 소비세 결제·환급 시점, 대상 품목, 수수료 및 반출 확인 방법을 계산 전에 확인하세요.</div>
           <div class="shop-item"><b>2 · 포장·사용:</b> 면세 등록 물품은 매장과 세관의 지침을 따르세요. 개봉·착용 제한이 적용되는지 품목별로 확인하고, 확인 전에는 포장을 보관하는 편이 안전합니다.</div>
-          <div class="shop-item"><b>3 · 액체·수하물:</b> 주방세제·액상 스프 등은 항공 보안검색과 위탁수하물 규정을 먼저 확인하세요. 100ml 초과 액체는 기내 반입에 제한될 수 있으나, 세관 확인 순서는 공항 지침을 따르세요.</div>
+          <div class="shop-item"><b>3 · 액체·수하물:</b> 주방세제·액상 스프 등은 항공 보안검색과 위탁수하물 규정을 먼저 확인하세요. 100밀리리터 초과 액체는 기내 반입에 제한될 수 있으나, 세관 확인 순서는 공항 지침을 따르세요.</div>
           <div class="shop-item"><b>4 · 공항:</b> 여권·영수증·구매품을 준비하고 구마모토공항의 출국 세관 안내를 따르세요. 환급 수령 장소와 마감시간을 미리 확인하세요.</div>
         </div>
         <div class="notice">면세 제도 세부사항은 변경될 수 있으므로 일본 세관·공항과 매장의 최신 안내가 이 메모보다 우선입니다.</div>
@@ -270,7 +298,7 @@
       </div>
       <div class="card">
         <div class="card-heading"><span class="icon">🛟</span><h3>안전 · 긴급 연락처</h3></div>
-        <p class="small">일본 관광청 재난 안내 앱 <b>Safety tips</b>를 미리 설치하고 알림을 켜두세요.</p>
+        <p class="small">일본 관광청 재난 안내 앱 <b>세이프티 팁스</b>를 미리 설치하고 알림을 켜두세요.</p>
         <div class="tax-list">
           <div class="shop-item">지진 흔들림 중 머리를 보호하고 창문·가구에서 떨어지세요. 흔들림이 멈춘 뒤 현장 안내에 따라 대피하고 엘리베이터는 사용하지 마세요.</div>
           <div class="shop-item">아케이드에서는 간판·유리 등 낙하물에 주의하고, 안전이 확보되면 넓은 공간이나 지정 대피 장소로 이동하세요.</div>
@@ -297,39 +325,113 @@
   <div class="modal" id="phrase-modal" role="dialog" aria-modal="true" aria-label="일본어 문장 크게 보기">
     <div class="modal-box"><div class="modal-label">점원에게 보여주세요</div><div class="modal-jp" id="modal-jp"></div><button class="modal-close" id="modal-close">닫기</button></div>
   </div>
+  <div class="editor-modal" id="schedule-editor" role="dialog" aria-modal="true" aria-labelledby="schedule-editor-title">
+    <form class="editor-box" id="schedule-form">
+      <h3 id="schedule-editor-title">일정 편집</h3>
+      <div class="editor-fields">
+        <label>시간<input name="time" type="text" required placeholder="예: 09:00–10:00"></label>
+        <label>일정 이름<input name="name" type="text" required></label>
+        <label>권역 표시<input name="zone" type="text" required></label>
+        <label>권역 색상
+          <select name="zoneClass">
+            <option value="zone-1">1권역 색상</option>
+            <option value="zone-2">2권역 색상</option>
+            <option value="zone-3">3권역 색상</option>
+            <option value="zone-air">공항·이동 색상</option>
+          </select>
+        </label>
+        <label>상세 안내<textarea name="desc" required></textarea></label>
+        <label>예상 비용<input name="cost" type="text" required placeholder="예: 2인 약 2,000엔"></label>
+        <label>결제 수단 표시<input name="pay" type="text" required></label>
+        <label>결제 색상
+          <select name="payClass">
+            <option value="pay-card">트래블카드 색상</option>
+            <option value="pay-cash">현금 색상</option>
+            <option value="pay-mix">혼합·확인 색상</option>
+          </select>
+        </label>
+      </div>
+      <div class="editor-actions">
+        <button type="button" class="delete" id="schedule-delete">일정 삭제</button>
+        <button type="button" id="schedule-cancel">취소</button>
+        <button type="submit" class="primary">저장</button>
+      </div>
+    </form>
+  </div>
 
   <script>
     (function () {
       "use strict";
-      var schedule = [
-        { id: "day1", date: "12월 20일 · 일요일", title: "13:25 도착 · COCOSA 쇼핑 & 모츠나베", events: [
-          { time: "13:25–15:30", zone: "공항→1권역", name: "구마모토공항 도착 → 호텔 체크인", desc: "입국 수속 후 사쿠라마치 버스터미널행 공항 리무진 이용(2인 약 2,800엔 메모). Visit Japan Web QR을 미리 준비하고 그리드 프리미엄 호텔 구마모토로 이동. 숙박세는 2명×3박×200엔=1,200엔 예상.", cost: "버스 약 2,800엔 + 숙박세 1,200엔", pay: "트래블카드", zoneClass: "zone-air", payClass: "pay-card" },
-          { time: "15:30–17:50", zone: "1권역 시모토리", name: "COCOSA 원스톱 신혼잡화·식기 쇼핑", desc: "호텔에서 도보 약 5분 메모. 20:00 마감 전에 무인양품(면세 여부 확인), 니토리 데코홈 3층, 세리아 3층, ABC마트를 둘러보고 짐은 호텔에 보관.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
-          { time: "18:00–19:40", zone: "1권역 시모토리", name: "저녁 · 모츠나베 타슈", desc: "시모토리/도오리초스지점 메모. 모츠나베 외 단품·구이·사이드 메뉴로 식사. 지점명·예약·당일 영업 및 결제 수단 확인.", cost: "2인 약 5,500–7,500엔", pay: "카드 / 현금 확인", zoneClass: "zone-1", payClass: "pay-mix" },
-          { time: "20:00–21:30", zone: "1권역 시모토리", name: "2차 · 츠키지 긴다코 사카바 시모토리점", desc: "타코야끼와 생맥주·하이볼 한 잔. 연말 영업시간 연장과 190엔 음료 가격은 시기·매장에 따라 바뀔 수 있어 확인 필요.", cost: "2인 약 2,000–3,500엔", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
-          { time: "21:30–22:00", zone: "1권역 시모토리", name: "편의점 3사 간식", desc: "호텔 인근 로손·패밀리마트·세븐일레븐에서 당일 먹을 디저트와 음료 구매.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" }
+      var defaultSchedule = [
+        { id: "day1", date: "12월 20일 · 일요일 · 비", title: "도착 · 시모토리 실내 쇼핑 · 와규 저녁", events: [
+          { time: "13:25–14:00", zone: "공항·이동", name: "구마모토공항 도착 · 입국 · 버스 탑승 준비", desc: "입국 수속을 마치고 버스 승차 위치와 운행 안내를 확인합니다.", cost: "공항 이동 비용 별도", pay: "트래블카드", zoneClass: "zone-air", payClass: "pay-card" },
+          { time: "14:00–14:55", zone: "공항→시모토리", name: "공항 리무진으로 사쿠라마치 이동", desc: "사쿠라마치 버스터미널행 리무진을 이용합니다. 승차 장소와 당일 운행 상황을 확인하세요.", cost: "2인 약 2,800엔 메모", pay: "트래블카드", zoneClass: "zone-air", payClass: "pay-card" },
+          { time: "14:55–15:25", zone: "1권역 시모토리", name: "호텔 체크인 · 짐 보관", desc: "그리드 프리미엄 호텔 구마모토에 체크인하고 짐을 맡깁니다. 숙박세는 현장 확인이 필요합니다.", cost: "숙박세 2명 3박 약 1,200엔 메모", pay: "결제처 확인", zoneClass: "zone-1", payClass: "pay-mix" },
+          { time: "15:25–16:15", zone: "1권역 시모토리", name: "시모토리·코코사 실내 쇼핑 · 맥스밸류 코코사 지하 이온 계열점", desc: "비를 피해 코코사 건물 안에서 둘러보고 지하 맥스밸류에서 장보기. 매장 영업시간과 식품 재고를 확인하세요.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "16:15–17:05", zone: "1권역 시모토리", name: "돈키호테 시모토리점", desc: "필요한 쇼핑 품목을 확인하고 쿠폰 적용 조건은 결제 전에 살펴봅니다.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "17:05–18:25", zone: "1권역 시모토리", name: "호텔에 짐 보관 · 와규 타카소라 시모토리점 이동·대기", desc: "쇼핑 물품을 객실에 내려놓고 식당으로 이동합니다. 예약·대기 현황을 확인하세요.", cost: "식사 비용 별도", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "18:30–20:00", zone: "1권역 시모토리", name: "저녁 · 와규 타카소라 시모토리점", desc: "와규 저녁 식사. 지점 영업과 주문·결제 방법은 방문 전 확인하세요.", cost: "주문별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "20:05–21:20", zone: "1권역 시모토리", name: "2차 · 츠키지 긴다코 사카바 시모토리점", desc: "타코야키와 음료를 가볍게 즐깁니다. 당일 영업시간과 메뉴 가격을 확인하세요.", cost: "주문별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "21:20–22:00", zone: "1권역 시모토리", name: "편의점·맥스밸류 간식 · 호텔 휴식", desc: "필요한 간식과 음료만 구매한 뒤 호텔에서 휴식합니다.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" }
         ] },
-        { id: "day2", date: "12월 21일 · 월요일", title: "구마모토역 쇼핑 · 멧케몬 & 츠키마루", events: [
-          { time: "10:30–11:30", zone: "3권역 구마모토역", name: "점심 · 고쿠테이 본점", desc: "노면전차로 구마모토역 방면 이동(성인 1인 약 180엔 메모). 10:30 오픈 및 계란 노른자 2개 라멘 정보는 방문 전 확인.", cost: "라멘 2인 약 2,200–3,000엔 (+교통)", pay: "현금", zoneClass: "zone-3", payClass: "pay-cash" },
-          { time: "11:45–16:15", zone: "3권역 구마모토역", name: "아뮤플라자 구마모토 쇼핑", desc: "4층 유니클로·ABC마트에서 의류·신발, 1층 하로데이 마트(10:00–21:00 메모)에서 식재료·간식 쇼핑. 면세와 영업시간 확인.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-3", payClass: "pay-card" },
-          { time: "16:30–17:50", zone: "3권역 구마모토역", name: "이른 저녁 · 회전초밥 멧케몬", desc: "아뮤플라자 6층 메모. 민주는 생선 초밥, 정화는 牛肉握り·玉子·사이드 메뉴를 골라 함께 식사. 대기·영업·결제 수단 확인.", cost: "2인 약 5,000–8,000엔", pay: "트래블카드", zoneClass: "zone-3", payClass: "pay-card" },
-          { time: "18:00–19:30", zone: "3→1권역", name: "호텔 복귀 · 쇼핑 짐 내려놓기", desc: "노면전차로 호텔에 돌아와 무거운 짐을 객실에 보관하고 휴식.", cost: "교통 요금 별도", pay: "트래블카드", zoneClass: "zone-3", payClass: "pay-card" },
-          { time: "20:00–22:00", zone: "1권역 신시가이", name: "2차 · 이자카야 츠키마루", desc: "호텔 도보 약 3분 메모. 다찌석·반좌석. 오토시(자릿세) 여부와 현금 결제를 대비하고 방문 전 영업 확인.", cost: "2인 약 5,000–7,500엔", pay: "현금", zoneClass: "zone-1", payClass: "pay-cash" }
+        { id: "day2", date: "12월 21일 · 월요일 · 비", title: "구마모토역 · 아뮤플라자 실내 쇼핑", events: [
+          { time: "08:40–09:20", zone: "1권역 시모토리", name: "아침 · 편의점·마트 간편식", desc: "호텔 주변 편의점이나 맥스밸류에서 간단히 아침을 준비합니다.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "09:20–10:15", zone: "1→3권역", name: "노면전차로 구마모토역 이동", desc: "승강장과 당일 운행 정보를 확인하고 역으로 이동합니다.", cost: "교통 요금 별도", pay: "트래블카드", zoneClass: "zone-3", payClass: "pay-card" },
+          { time: "10:15–10:30", zone: "3권역 구마모토역", name: "고쿠테이 본점 도착 · 개점 대기", desc: "입구와 대기 위치를 확인하고 차례를 기다립니다.", cost: "식사 비용 별도", pay: "현금", zoneClass: "zone-3", payClass: "pay-cash" },
+          { time: "10:30–11:30", zone: "3권역 구마모토역", name: "점심 · 고쿠테이 본점", desc: "구마모토 라멘을 먹습니다. 개점 시각·메뉴와 결제 방법은 당일 확인하세요.", cost: "2인 약 2,200–3,000엔 메모", pay: "현금", zoneClass: "zone-3", payClass: "pay-cash" },
+          { time: "11:30–14:30", zone: "3권역 구마모토역", name: "아뮤플라자 구마모토 실내 쇼핑", desc: "역과 연결된 건물에서 의류·신발·생활용품을 둘러봅니다. 매장 위치와 면세 조건을 확인하세요.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-3", payClass: "pay-card" },
+          { time: "14:30–15:30", zone: "3권역 구마모토역", name: "하로데이 아뮤플라자 구마모토점", desc: "식품과 여행 간식을 구매합니다. 층·영업시간·결제 방법은 현장 안내를 확인하세요.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-3", payClass: "pay-card" },
+          { time: "15:30–16:25", zone: "3권역 구마모토역", name: "아뮤플라자 6층 이동 · 회전초밥 멧케몬 대기", desc: "식당층으로 이동해 대기 등록과 대기 시간을 확인합니다.", cost: "식사 비용 별도", pay: "트래블카드", zoneClass: "zone-3", payClass: "pay-card" },
+          { time: "16:30–17:50", zone: "3권역 구마모토역", name: "이른 저녁 · 회전초밥 멧케몬", desc: "초밥과 각자 취향에 맞는 메뉴를 선택합니다. 영업·대기·결제 방법을 확인하세요.", cost: "2인 약 5,000–8,000엔 메모", pay: "트래블카드", zoneClass: "zone-3", payClass: "pay-card" },
+          { time: "17:50–18:45", zone: "3→1권역", name: "노면전차 호텔 복귀 · 짐 정리", desc: "호텔에 돌아와 쇼핑 짐을 정리하고 잠시 휴식합니다.", cost: "교통 요금 별도", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "18:45–22:00", zone: "1권역 시모토리", name: "편의점·마트 간편식·간식 · 휴식", desc: "맥스밸류나 호텔 주변 편의점에서 필요한 저녁과 간식을 구매합니다.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" }
         ] },
-        { id: "day3", date: "12월 22일 · 화요일", title: "구마모토성 · 돈카츠 · 레트로 카페 · 본쇼핑", events: [
-          { time: "09:30–10:50", zone: "1권역 인접·성곽", name: "구마모토성 외관 · 성곽 광장 산책", desc: "노면전차 또는 도보로 이동해 천수각 외관과 성곽 일대를 가볍게 관람합니다. 걷기를 줄이는 동선으로 둘러보고, 입장료·운영시간·개방 구역은 방문 당일 공식 안내와 현장에서 확인하세요.", cost: "입장하는 경우 요금 확인", pay: "현금 / 트래블카드", zoneClass: "zone-1", payClass: "pay-mix" },
-          { time: "11:00–12:15", zone: "1권역 신시가이", name: "점심 · 카츠레츠테이 신시가이 본점", desc: "성곽 주변에서 신시가이로 이동해 11:00 오픈 시간대에 맞춰 방문. 평일 점심 특선 돈카츠 정식 메뉴와 영업을 확인하세요.", cost: "2인 약 3,000–4,500엔", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
-          { time: "12:30–13:50", zone: "2권역 신마치", name: "카페 · 나가사키 지로 찻집", desc: "노면전차 약 2정거장 이동. 신마치 서점 2층 레트로 카페에서 프렌치토스트와 커피. 당일 영업 여부를 사전에 확인하세요.", cost: "2인 약 1,800–2,500엔", pay: "현금", zoneClass: "zone-2", payClass: "pay-cash" },
-          { time: "14:15–17:45", zone: "1권역 시모토리", name: "사쿠라마치 · 츠루야 · 드럭스토어 본쇼핑", desc: "사쿠라마치 B1F KALDI·푸드웨이 → 츠루야 백화점 → 시모토리 드럭스토어·돈키호테 순으로 일괄 구매 후 호텔에 짐을 내려놓습니다.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
-          { time: "18:30–20:10", zone: "2권역 신마치", name: "저녁 · 야키토리 쿠시노스케", desc: "新町 串乃助. 화요일 방문(17:30–23:00 메모, 일요일 휴무). 신마치 로컬 닭꼬치 전문점이며 영업·좌석을 확인하세요.", cost: "2인 약 5,000–7,000엔", pay: "트래블카드 / 현금", zoneClass: "zone-2", payClass: "pay-mix" },
-          { time: "20:30–22:00", zone: "1권역 신시가이", name: "닛쿠 신시가이 본점 · 편의점 · 캐리어 패킹", desc: "노포 철판 오코노미야키 식사 후 마지막 편의점 간식을 구매합니다. 호텔 복귀 후 위탁수하물 1인 15kg 한도에 맞춰 패킹을 마치세요.", cost: "구매 품목별", pay: "트래블카드 / 현금", zoneClass: "zone-1", payClass: "pay-mix" }
+        { id: "day3", date: "12월 22일 · 화요일 · 구름 조금", title: "구마모토성 · 시내 마트 다섯 곳 · 쇼핑", events: [
+          { time: "08:15–08:55", zone: "1권역 시모토리", name: "아침 · 편의점·마트 간편식", desc: "호텔 주변에서 간단히 아침 식사를 준비합니다.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "08:55–09:25", zone: "1권역 성곽 인접", name: "구마모토성 이동", desc: "도보 또는 노면전차로 성곽 주변에 이동합니다. 날씨와 길 상태를 확인하세요.", cost: "교통 요금 별도", pay: "트래블카드 / 현금", zoneClass: "zone-1", payClass: "pay-mix" },
+          { time: "09:30–10:45", zone: "1권역 성곽 인접", name: "구마모토성 외관 · 성곽 광장 산책", desc: "외관과 성곽 광장을 중심으로 걷기를 줄여 관람합니다. 입장료·운영시간·개방 구역은 현장 안내를 확인하세요.", cost: "입장하는 경우 요금 확인", pay: "현금 / 트래블카드", zoneClass: "zone-1", payClass: "pay-mix" },
+          { time: "10:45–11:00", zone: "1권역 신시가이", name: "돈카츠 식당으로 이동", desc: "카츠레츠테이 신시가이 본점으로 이동합니다.", cost: "이동 비용 별도", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "11:00–12:15", zone: "1권역 신시가이", name: "점심 · 카츠레츠테이 신시가이 본점", desc: "평일 점심 돈카츠 정식을 주문합니다. 메뉴와 영업은 현장 확인하세요.", cost: "2인 약 3,000–4,500엔 메모", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "12:20–13:45", zone: "1권역 시모토리", name: "도토루 커피에서 휴식", desc: "커피와 간단한 디저트를 즐깁니다. 가까운 지점 위치와 영업 여부를 확인하세요.", cost: "주문별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "13:45–14:00", zone: "1권역 시모토리", name: "구마모토 도이치로 이동", desc: "도이치 매장 위치와 영업 여부를 확인한 뒤 이동합니다.", cost: "이동 비용 별도", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "14:00–15:00", zone: "1권역 시모토리", name: "구마모토 도이치 장보기", desc: "시내 도이치 마트에서 필요한 식품과 생활 물품을 구매합니다.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "15:00–15:45", zone: "2권역 신마치", name: "유메마트 장보기", desc: "신마치 권역 유메마트에서 식품을 구매합니다. 점포 위치와 영업시간은 당일 확인하세요.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-2", payClass: "pay-card" },
+          { time: "15:45–17:15", zone: "1권역 시모토리", name: "사쿠라마치 · 츠루야 · 드럭스토어 본쇼핑", desc: "백화점과 드럭스토어에서 필요한 품목을 구매하고 호텔에 짐을 보관합니다.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "17:15–18:05", zone: "1권역 시모토리", name: "푸드웨이 사쿠라마치 구마모토점", desc: "식품과 저녁거리, 마감 할인 여부를 확인합니다.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" },
+          { time: "18:05–18:35", zone: "1권역 시모토리", name: "호텔 복귀 · 짐 정리", desc: "구매한 물품을 객실에 정리하고 휴식합니다.", cost: "없음", pay: "결제 없음", zoneClass: "zone-1", payClass: "pay-mix" },
+          { time: "18:35–22:00", zone: "1권역 시모토리", name: "마트·편의점 저녁 · 위탁수하물 패킹", desc: "마트나 편의점에서 저녁을 준비한 뒤 위탁수하물 1인 15킬로그램에 맞춰 짐을 쌉니다. 액체류와 깨지기 쉬운 물품의 규정을 확인하세요.", cost: "구매 품목별", pay: "트래블카드", zoneClass: "zone-1", payClass: "pay-card" }
         ] },
-        { id: "day4", date: "12월 23일 · 수요일", title: "마지막 보충 쇼핑 · 14:30 귀국", events: [
-          { time: "08:30–10:30", zone: "1권역 시모토리", name: "호텔 근처 조식 · 누락 품목 보충", desc: "아케이드 주변에서 아침 식사와 간식 구매. 10:30 체크아웃 메모. 호텔 짐 보관 가능 여부와 운영시간을 확인.", cost: "구매 품목별", pay: "카드 / 잔여 현금", zoneClass: "zone-1", payClass: "pay-mix" },
-          { time: "11:15–12:15", zone: "1권역→공항", name: "사쿠라마치 버스터미널 → 구마모토공항", desc: "14:30 출발편을 위해 12:15 전 공항 도착 목표(2인 약 2,800엔 메모). 버스 시간·소요시간·승차권 결제를 확인하고 지연 대비 여유를 두세요.", cost: "2인 약 2,800엔", pay: "트래블카드", zoneClass: "zone-air", payClass: "pay-card" },
-          { time: "12:15–14:30", zone: "구마모토공항", name: "세관 확인 · 수하물 위탁 · 출국", desc: "여권·면세 영수증·구매품을 준비해 현행 공항 세관 절차 확인. 수하물 마감과 항공사 안내를 우선하고 14:30 출발.", cost: "공항 식음료 별도", pay: "구매처 확인", zoneClass: "zone-air", payClass: "pay-mix" }
+        { id: "day4", date: "12월 23일 · 수요일 · 구름 조금", title: "마지막 확인 · 14:30 출국", events: [
+          { time: "08:30–09:30", zone: "1권역 시모토리", name: "아침 · 편의점·마트 간편식", desc: "호텔 근처에서 아침을 간단히 해결합니다.", cost: "구매 품목별", pay: "트래블카드 / 현금", zoneClass: "zone-1", payClass: "pay-mix" },
+          { time: "09:30–10:25", zone: "1권역 시모토리", name: "빠진 물품 보충 · 체크아웃 준비", desc: "가까운 마트나 편의점에서 필요한 물품을 보충하고 수하물 무게를 확인합니다.", cost: "구매 품목별", pay: "트래블카드 / 현금", zoneClass: "zone-1", payClass: "pay-mix" },
+          { time: "10:25–10:35", zone: "1권역→공항", name: "호텔 체크아웃 · 터미널 이동", desc: "그리드 프리미엄 호텔 구마모토에서 체크아웃하고 사쿠라마치 버스터미널로 이동합니다.", cost: "이동 비용 별도", pay: "트래블카드", zoneClass: "zone-air", payClass: "pay-card" },
+          { time: "11:15–12:10", zone: "공항 이동", name: "공항 리무진으로 구마모토공항 이동", desc: "버스 출발 시각과 승차 위치를 사전에 확인하고 공항으로 이동합니다.", cost: "2인 약 2,800엔 메모", pay: "트래블카드", zoneClass: "zone-air", payClass: "pay-card" },
+          { time: "12:10–12:50", zone: "구마모토공항", name: "세관 확인 · 수하물 위탁", desc: "면세 구매품·여권·영수증을 준비해 공항의 현행 세관 절차를 확인하고 항공사 안내에 따라 수하물을 맡깁니다.", cost: "별도", pay: "결제 없음", zoneClass: "zone-air", payClass: "pay-mix" },
+          { time: "12:50–14:30", zone: "구마모토공항", name: "보안검색 · 출국", desc: "보안검색과 탑승구 이동을 마치고 14:30 출발편에 탑승합니다. 탑승 마감 시각을 확인하세요.", cost: "별도", pay: "결제 없음", zoneClass: "zone-air", payClass: "pay-mix" }
         ] }
       ];
+      var scheduleStorageKey = "kumamoto-guide-schedule-v2";
+      var schedule = loadSchedule();
+      var activeDayId = "day1";
+
+      function loadSchedule() {
+        var saved = storageGet("kumamoto-guide-schedule-v2");
+        if (!saved) return JSON.parse(JSON.stringify(defaultSchedule));
+        try {
+          var parsed = JSON.parse(saved);
+          if (validateSchedule(parsed)) {
+            parsed.forEach(function (day) {
+              day.events.forEach(function (event) {
+                event.desc = event.desc.replace("위탁수하물 1인 15kg에 맞춰", "위탁수하물 1인 15킬로그램에 맞춰");
+              });
+            });
+            return parsed;
+          }
+        } catch (error) {
+          window.alert("저장된 일정 자료를 읽을 수 없어 기본 일정으로 열었습니다.");
+        }
+        return JSON.parse(JSON.stringify(defaultSchedule));
+      }
 
       var restaurants = [
         { name: "모츠나베 타슈 · 시모토리/도오리초스지점", when: "1일차 저녁", detail: "모츠나베 외 단품·구이·사이드 메뉴. 지점·예약·결제 수단 확인.", cost: "2인 5,500–7,500엔", pay: "카드 / 현금 확인" },
@@ -380,38 +482,38 @@
         { name: "한국 출국 공항 면세점", day: "출국 전 · 한국", items: [
           ["이삭토스트 소스 잼", "일본 현지가 아닌 한국 출국 전 구매 메모. 온라인 면세점 사전 주문 가능 여부 확인."]
         ] },
-        { name: "COCOSA · 1일차", day: "1일차 · 1권역 시모토리", items: [
+        { name: "코코사 · 1일차", day: "1일차 · 1권역 시모토리", items: [
           ["무인양품 · 전자레인지용 덮개", "전자레인지 사용 가능 여부를 제품 표시로 확인."],
           ["무인양품 · 입욕제", "해염 배스솔트 약 690엔 / 약용 온감 유자 약 890엔 메모. 실제 가격 확인."],
           ["니토리 데코홈 3층 · 초경량 도자기 그릇", "전자레인지·식기세척기 사용 가능 여부와 재고 확인."],
           ["세리아 3층 · 고양이 & 삼각김밥 미니 종지", "디자인과 재고 확인."],
           ["세리아 3층 · 산리오 색칠북 & 지워지는 색연필", "취급·재고 확인."],
-          ["ABC마트", "신발·사이즈·면세 가능 여부 확인."]
+          ["에이비씨마트", "신발·사이즈·면세 가능 여부 확인."]
         ] },
         { name: "아뮤플라자 구마모토 · 2일차", day: "2일차 · 3권역 구마모토역", items: [
           ["1층 하로데이 · 쿠라콘 시오콘부", "くらこん 塩こんぶ · 염장 다시마."],
           ["1층 하로데이 · 닛신 웰나 가라아게 파우더", "日清製粉ウェルナ からあげ粉 · 간장맛 / 갈릭맛 확인."],
-          ["4층 유니클로·ABC마트 · 커플 홈웨어·히트텍·겨울 옷", "의류 면세 조건·재고·사이즈를 확인."],
-          ["4층 ABC마트 · 아식스·컨버스·뉴발란스", "모델·사이즈·면세 조건 확인."],
+          ["4층 유니클로·에이비씨마트 · 커플 홈웨어·히트텍·겨울 옷", "의류 면세 조건·재고·사이즈를 확인."],
+          ["4층 에이비씨마트 · 아식스·컨버스·뉴발란스", "모델·사이즈·면세 조건 확인."],
           ["선택 · 니토리 초경량 도자기 그릇", "시내 아뮤플라자 인근 매장 입점 여부·영업·재고 확인 후 추가 방문. 동선 우선 제외."]
         ] },
-        { name: "사쿠라마치 구마모토 B1F · 3일차", day: "3일차 · 1권역 시모토리", items: [
-          ["KALDI · 퀸아망 맛 스프레드", "빵에 발라 토스터에 구워 먹는 스프레드."],
-          ["KALDI · 시지미 스프", "しじみスープ · 재첩 농축 액상 스프."],
+        { name: "사쿠라마치 구마모토 지하 1층 · 3일차", day: "3일차 · 1권역 시모토리", items: [
+          ["칼디 · 퀸아망 맛 스프레드", "빵에 발라 토스터에 구워 먹는 스프레드."],
+          ["칼디 · 시지미 스프", "しじみスープ · 재첩 농축 액상 스프."],
           ["푸드웨이 마트 · 누락 식재료·마감 할인 간식", "필요한 품목과 보관·수하물 조건 확인."]
         ] },
         { name: "시모토리 드럭스토어 · 돈키호테 · 3일차", day: "3일차 · 1권역", items: [
           ["샤론파스", "サロンパス · 80매입 메모. 제품 매수·성분 확인."],
-          ["로키소닌 EX 테이프", "ロキソニンEX テープ · 21매입 메모. 약사에게 성분·주의사항 확인."],
+          ["로키소닌 엑스 테이프", "ロキソニンEX テープ · 21매입 메모. 약사에게 성분·주의사항 확인."],
           ["브레스 케어", "ブレスケア · 본품 및 리필용 확인."],
           ["아네론 니스캡", "アネロン ニスキャップ · 멀미약. 용법·연령·금기 확인."],
           ["페라쿠T 세립 쿨", "ペラックT細粒クール · 복용법·성분·주의사항 약사에게 확인."],
           ["페어아크네 크림 W", "ペアアクネクリームW · 사용 부위·성분·사용법 확인."],
           ["시미토리 레스큐", "シミとりレスキュー · 소재별 사용 가능 여부 확인."],
           ["고바야시 변기 방향제", "1滴消臭元 · 제품 사용법 확인."],
-          ["퀄리티 퍼스트 더마 레이저 슈퍼 VC100 마스크", "QUALITY 1st · 피부 적합성과 사용법 확인."],
+          ["퀄리티 퍼스트 더마 레이저 슈퍼 VC100 마스크", "퀄리티 퍼스트 · 피부 적합성과 사용법 확인."],
           ["나메라카카토 스틱 풋크림", "なめらかかと スティック · 발뒤꿈치 보습 케어."],
-          ["피멜 우소츠키 마스카라", "pdc ピメル うそつきマスカラ · 색상·재고 확인."],
+          ["피멜 우소츠키 마스카라", "피디씨 ピメル うそつきマスカラ · 색상·재고 확인."],
           ["큐큣토 클리어 제균 주방세제", "キュキュット クリア除菌 · 액체류 수하물 규정 확인."],
           ["니혼노 메이토 입욕제", "日本の名湯 · 10개입 메모. 구성·재고 확인."],
           ["쿠폰 캡처 · 돈키호테 / 드럭스토어", "결제 전 공식 쿠폰의 대상·최소 금액·중복 조건 확인."]
@@ -421,7 +523,7 @@
           ["로손 · 모찌롤", "もち食感ロール · 쫀득한 시트와 크림."],
           ["로손 · 모찌리토시타 시로이 타이야키", "もっちりとした白いたい焼き · 커스터드."],
           ["로손 · 미타라시 당고", "みたらし団子 · 간장 베이스 당고."],
-          ["로손 · 가르보 초콜릿", "galbo · 오리지널·딸기맛 등."],
+          ["로손 · 가르보 초콜릿", "가르보 · 오리지널·딸기맛 등."],
           ["로손 · 가라아게군", "からあげクン · 시그니처 치킨 너겟."],
           ["로손 · 타마고산도", "たまごサンド · 계란 샐러드 샌드위치."],
           ["로손 · 피자 포테이토 맛 치타라", "なめらかチータラ ピザポテトの風味 · 기간 한정 여부 확인."],
@@ -429,7 +531,7 @@
           ["패밀리마트 · 수플레 푸딩", "スフレ・プリン · 334엔 / 세금 포함 360엔 참고가."],
           ["세븐일레븐 · 바삭한 대학고구마", "カリッと大学いも · 약 1,800원 참고가."],
           ["세븐일레븐 · 슈가버터 샌드 트리", "シュガーバターの木 · 1봉지 300엔 참고가."],
-          ["세븐일레븐 · 오하요 브륄레 아이스크림", "OHAYO BRULEE · 카라멜 코팅 아이스크림."],
+          ["세븐일레븐 · 오하요 브륄레 아이스크림", "오하요 브륄레 · 카라멜 코팅 아이스크림."],
           ["세븐일레븐 · 편의점 오뎅", "おでん · 무·곤약·어묵 등."],
           ["세븐일레븐 · 낫또 김밥", "納豆巻 · 198엔 참고가."],
           ["세븐일레븐 · 슈크림 붕어빵 모찌", "しろもちたい焼き カスタードクリーム · 158엔 참고가."],
@@ -486,7 +588,8 @@
         modal.classList.remove("open");
         if (lastFocus && lastFocus.focus) lastFocus.focus();
       }
-      function copyText(text) {
+      function copyText(text, successMessage) {
+        var message = successMessage || "일본어 문장을 복사했어요.";
         function fallback() {
           var area = document.createElement("textarea");
           area.value = text; area.setAttribute("readonly", "");
@@ -497,21 +600,82 @@
           if (!copied) throw new Error("Copy failed");
         }
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () { window.alert("일본어 문장을 복사했어요."); }).catch(function () {
-            try { fallback(); window.alert("일본어 문장을 복사했어요."); } catch (error) { window.alert("복사할 수 없어요. 문장을 길게 눌러 선택해 주세요."); }
+          navigator.clipboard.writeText(text).then(function () { window.alert(message); }).catch(function () {
+            try { fallback(); window.alert(message); } catch (error) { window.alert("복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요."); }
           });
         } else {
-          try { fallback(); window.alert("일본어 문장을 복사했어요."); } catch (error) { window.alert("복사할 수 없어요. 문장을 길게 눌러 선택해 주세요."); }
+          try { fallback(); window.alert(message); } catch (error) { window.alert("복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요."); }
         }
       }
 
       function renderSchedule() {
         document.getElementById("schedule-days").innerHTML = schedule.map(function (day) {
-          var events = day.events.map(function (event) {
-            return '<article class="schedule-item"><span class="time">' + escapeHtml(event.time) + '</span><div class="schedule-name">' + escapeHtml(event.name) + '</div><p class="schedule-desc">' + escapeHtml(event.desc) + '</p><div class="badges"><span class="badge ' + escapeHtml(event.zoneClass) + '">' + escapeHtml(event.zone) + '</span><span class="badge ' + escapeHtml(event.payClass) + '">' + escapeHtml(event.pay) + '</span><span class="badge cost">예상 비용 · ' + escapeHtml(event.cost) + '</span></div></article>';
+          var events = day.events.map(function (event, index) {
+            return '<article class="schedule-item"><span class="time">' + escapeHtml(event.time) + '</span><div class="schedule-name">' + escapeHtml(event.name) + '</div><p class="schedule-desc">' + escapeHtml(event.desc) + '</p><div class="badges"><span class="badge ' + escapeHtml(event.zoneClass) + '">' + escapeHtml(event.zone) + '</span><span class="badge ' + escapeHtml(event.payClass) + '">' + escapeHtml(event.pay) + '</span><span class="badge cost">예상 비용 · ' + escapeHtml(event.cost) + '</span></div><div class="schedule-controls"><button class="mini-button" type="button" data-edit-day="' + escapeHtml(day.id) + '" data-edit-event="' + index + '">수정</button><button class="mini-button" type="button" data-delete-day="' + escapeHtml(day.id) + '" data-delete-event="' + index + '">삭제</button></div></article>';
           }).join("");
-          return '<article class="card day-view' + (day.id === "day1" ? " active" : "") + '" id="' + day.id + '"><div class="day-title"><div><div class="day-date">' + escapeHtml(day.date) + '</div><h3>' + escapeHtml(day.title) + '</h3></div><span>📍</span></div><div class="timeline">' + events + "</div></article>";
+          return '<article class="card day-view' + (day.id === activeDayId ? " active" : "") + '" id="' + day.id + '"><div class="day-title"><div><div class="day-date">' + escapeHtml(day.date) + '</div><h3>' + escapeHtml(day.title) + '</h3></div><span>📍</span></div><div class="timeline">' + (events || '<div class="empty">이 날에는 등록된 일정이 없습니다.</div>') + '</div><div class="schedule-footer"><button class="mini-button primary" type="button" data-add-day="' + escapeHtml(day.id) + '">이 날 일정 추가</button></div></article>';
         }).join("");
+      }
+
+      function validateSchedule(value) {
+        var allowedZoneClasses = ["zone-1", "zone-2", "zone-3", "zone-air"];
+        var allowedPayClasses = ["pay-card", "pay-cash", "pay-mix"];
+        if (!Array.isArray(value) || value.length !== 4) return false;
+        var expectedIds = ["day1", "day2", "day3", "day4"];
+        return value.every(function (day, dayIndex) {
+          if (!day || day.id !== expectedIds[dayIndex] || typeof day.date !== "string" ||
+              typeof day.title !== "string" || !Array.isArray(day.events)) return false;
+          return day.events.every(function (event) {
+            return event && ["time", "zone", "name", "desc", "cost", "pay", "zoneClass", "payClass"].every(function (key) {
+              return typeof event[key] === "string";
+            }) && allowedZoneClasses.indexOf(event.zoneClass) !== -1 &&
+              allowedPayClasses.indexOf(event.payClass) !== -1;
+          });
+        });
+      }
+
+      function saveSchedule() {
+        if (!storageSet(scheduleStorageKey, JSON.stringify(schedule))) {
+          window.alert("일정을 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.");
+        }
+      }
+
+      var editor = document.getElementById("schedule-editor");
+      var scheduleForm = document.getElementById("schedule-form");
+      var editingDayId = "";
+      var editingEventIndex = -1;
+
+      function openScheduleEditor(dayId, eventIndex) {
+        var day = schedule.find(function (item) { return item.id === dayId; });
+        if (!day) return;
+        editingDayId = dayId;
+        editingEventIndex = typeof eventIndex === "number" ? eventIndex : -1;
+        var event = editingEventIndex >= 0 ? day.events[editingEventIndex] : null;
+        document.getElementById("schedule-editor-title").textContent = event ? "일정 수정" : "일정 추가";
+        scheduleForm.elements.time.value = event ? event.time : "";
+        scheduleForm.elements.name.value = event ? event.name : "";
+        scheduleForm.elements.desc.value = event ? event.desc : "";
+        scheduleForm.elements.cost.value = event ? event.cost : "비용 확인";
+        scheduleForm.elements.zone.value = event ? event.zone : "1권역 시모토리";
+        scheduleForm.elements.zoneClass.value = event ? event.zoneClass : "zone-1";
+        scheduleForm.elements.pay.value = event ? event.pay : "트래블카드";
+        scheduleForm.elements.payClass.value = event ? event.payClass : "pay-card";
+        document.getElementById("schedule-delete").hidden = !event;
+        editor.classList.add("open");
+        scheduleForm.elements.time.focus();
+      }
+
+      function closeScheduleEditor() {
+        editor.classList.remove("open");
+      }
+
+      function deleteScheduleEvent(dayId, eventIndex) {
+        var day = schedule.find(function (item) { return item.id === dayId; });
+        if (!day || eventIndex < 0 || eventIndex >= day.events.length) return;
+        if (!window.confirm("이 일정을 삭제할까요?")) return;
+        day.events.splice(eventIndex, 1);
+        saveSchedule();
+        renderSchedule();
       }
 
       function renderRestaurants() {
@@ -597,6 +761,7 @@
       });
       document.querySelectorAll(".day-tab").forEach(function (button) {
         button.addEventListener("click", function () {
+          activeDayId = button.getAttribute("data-day");
           document.querySelectorAll(".day-tab").forEach(function (tab) {
             var active = tab === button;
             tab.classList.toggle("active", active);
@@ -604,6 +769,109 @@
           });
           document.querySelectorAll(".day-view").forEach(function (day) { day.classList.toggle("active", day.id === button.getAttribute("data-day")); });
         });
+      });
+      document.getElementById("schedule-days").addEventListener("click", function (event) {
+        var addButton = event.target.closest("[data-add-day]");
+        if (addButton) {
+          openScheduleEditor(addButton.getAttribute("data-add-day"), -1);
+          return;
+        }
+        var editButton = event.target.closest("[data-edit-day]");
+        if (editButton) {
+          openScheduleEditor(editButton.getAttribute("data-edit-day"), Number(editButton.getAttribute("data-edit-event")));
+          return;
+        }
+        var deleteButton = event.target.closest("[data-delete-day]");
+        if (deleteButton) {
+          deleteScheduleEvent(deleteButton.getAttribute("data-delete-day"), Number(deleteButton.getAttribute("data-delete-event")));
+        }
+      });
+      scheduleForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var day = schedule.find(function (item) { return item.id === editingDayId; });
+        if (!day) {
+          window.alert("일정을 저장할 날짜를 찾지 못했습니다.");
+          return;
+        }
+        var updatedEvent = {
+          time: scheduleForm.elements.time.value.trim(),
+          zone: scheduleForm.elements.zone.value.trim(),
+          name: scheduleForm.elements.name.value.trim(),
+          desc: scheduleForm.elements.desc.value.trim(),
+          cost: scheduleForm.elements.cost.value.trim(),
+          pay: scheduleForm.elements.pay.value.trim(),
+          zoneClass: scheduleForm.elements.zoneClass.value,
+          payClass: scheduleForm.elements.payClass.value
+        };
+        if (!updatedEvent.time || !updatedEvent.zone || !updatedEvent.name || !updatedEvent.desc || !updatedEvent.cost || !updatedEvent.pay) {
+          window.alert("시간, 권역, 일정 이름, 상세 안내, 예상 비용, 결제 수단을 모두 입력해 주세요.");
+          return;
+        }
+        if (editingEventIndex < 0) day.events.push(updatedEvent);
+        else day.events[editingEventIndex] = updatedEvent;
+        saveSchedule();
+        renderSchedule();
+        closeScheduleEditor();
+      });
+      document.getElementById("schedule-cancel").addEventListener("click", closeScheduleEditor);
+      document.getElementById("schedule-delete").addEventListener("click", function () {
+        if (editingEventIndex >= 0) {
+          var dayId = editingDayId;
+          var eventIndex = editingEventIndex;
+          closeScheduleEditor();
+          deleteScheduleEvent(dayId, eventIndex);
+        }
+      });
+      editor.addEventListener("click", function (event) {
+        if (event.target === editor) closeScheduleEditor();
+      });
+      document.getElementById("schedule-export").addEventListener("click", function () {
+        document.getElementById("schedule-json").value = JSON.stringify(schedule, null, 2);
+      });
+      document.getElementById("schedule-copy").addEventListener("click", function () {
+        var jsonBox = document.getElementById("schedule-json");
+        if (!jsonBox.value.trim()) jsonBox.value = JSON.stringify(schedule, null, 2);
+        copyText(jsonBox.value, "일정 자료를 복사했습니다.");
+      });
+      document.getElementById("schedule-import").addEventListener("click", function () {
+        var source = document.getElementById("schedule-json").value.trim();
+        if (!source) {
+          window.alert("불러올 일정 자료를 먼저 붙여넣어 주세요.");
+          return;
+        }
+        try {
+          var imported = JSON.parse(source);
+          if (!validateSchedule(imported)) {
+            window.alert("일정 자료 형식이 맞지 않습니다. 기본 일정 자료의 형식을 확인해 주세요.");
+            return;
+          }
+          if (!window.confirm("현재 일정을 불러온 자료의 일정으로 바꿀까요?")) return;
+          schedule = imported;
+          saveSchedule();
+          activeDayId = "day1";
+          document.querySelectorAll(".day-tab").forEach(function (tab) {
+            var active = tab.getAttribute("data-day") === activeDayId;
+            tab.classList.toggle("active", active);
+            tab.setAttribute("aria-selected", String(active));
+          });
+          renderSchedule();
+          window.alert("일정을 불러왔습니다.");
+        } catch (error) {
+          window.alert("일정 자료를 읽지 못했습니다. 쉼표와 괄호를 확인해 주세요.");
+        }
+      });
+      document.getElementById("schedule-reset").addEventListener("click", function () {
+        if (!window.confirm("직접 수정한 일정을 지우고 기본 일정으로 되돌릴까요?")) return;
+        schedule = JSON.parse(JSON.stringify(defaultSchedule));
+        activeDayId = "day1";
+        document.querySelectorAll(".day-tab").forEach(function (tab) {
+          var active = tab.getAttribute("data-day") === activeDayId;
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+        saveSchedule();
+        renderSchedule();
+        document.getElementById("schedule-json").value = "";
       });
 
       document.getElementById("menu-filters").addEventListener("click", function (event) {
@@ -648,6 +916,7 @@
       document.getElementById("modal-close").addEventListener("click", closeModal);
       modal.addEventListener("click", function (event) { if (event.target === modal) closeModal(); });
       document.addEventListener("keydown", function (event) { if (event.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+      document.addEventListener("keydown", function (event) { if (event.key === "Escape" && editor.classList.contains("open")) closeScheduleEditor(); });
 
       var yenInput = document.getElementById("yen-input");
       var rateInput = document.getElementById("rate-input");
@@ -671,7 +940,7 @@
       var tripDate = new Date(2026, 11, 20);
       var today = new Date(); today.setHours(0, 0, 0, 0);
       var daysLeft = Math.ceil((tripDate.getTime() - today.getTime()) / 86400000);
-      document.getElementById("dday").textContent = daysLeft > 0 ? "여행 D-" + daysLeft : (daysLeft === 0 ? "오늘 출발!" : "즐거운 여행 되세요");
+      document.getElementById("dday").textContent = daysLeft > 0 ? "출발까지 " + daysLeft + "일" : (daysLeft === 0 ? "오늘 출발" : "즐거운 여행 되세요");
 
       renderSchedule();
       renderRestaurants();
